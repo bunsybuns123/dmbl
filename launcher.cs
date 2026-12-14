@@ -24,7 +24,8 @@ internal static class Launcher {
                 if (!Valid(runtime)) {
                     string staging = Path.Combine(root, cacheKey + ".staging-" + Guid.NewGuid().ToString("N").Substring(0, 8));
                     try {
-                        Extract(staging);
+                        if (Array.IndexOf(args, "--prepare-runtime") >= 0) Extract(staging);
+                        else Prepare(staging);
                         File.WriteAllText(Path.Combine(staging, "ready"), Version);
                         string replaced = runtime + ".old-" + Guid.NewGuid().ToString("N").Substring(0, 8);
                         // Never partially delete a runtime that might still be in use.
@@ -53,6 +54,27 @@ internal static class Launcher {
             if (Array.IndexOf(args, "--prepare-runtime") >= 0) Console.Error.WriteLine(e);
             else MessageBox.Show(e.Message, "Dumble startup failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             Environment.ExitCode = 1;
+        }
+    }
+    private static void Prepare(string target) {
+        Application.EnableVisualStyles();
+        using (var form = new Form()) {
+            form.Text = "Preparing Dumble";
+            form.StartPosition = FormStartPosition.CenterScreen;
+            form.FormBorderStyle = FormBorderStyle.FixedDialog;
+            form.ControlBox = false;
+            form.Width = 380;
+            form.Height = 115;
+            form.Controls.Add(new Label { Text = "Setting up Dumble on this PC. Please wait...", Left = 18, Top = 14, Width = 340 });
+            form.Controls.Add(new ProgressBar { Style = ProgressBarStyle.Marquee, Left = 18, Top = 44, Width = 325, Height = 8 });
+            Exception failure = null;
+            form.Shown += async delegate {
+                try { await System.Threading.Tasks.Task.Run(() => Extract(target)); }
+                catch (Exception ex) { failure = ex; }
+                finally { form.Close(); }
+            };
+            Application.Run(form);
+            if (failure != null) throw failure;
         }
     }
     private static string Quote(string value) {
