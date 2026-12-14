@@ -1,6 +1,6 @@
 """Build the single-file x64 Windows release using a fresh runtime and locked npm packages."""
 from pathlib import Path
-import hashlib, shutil, subprocess, zipfile, urllib.request, tempfile
+import os, hashlib, shutil, subprocess, zipfile, urllib.request, tempfile
 root=Path(__file__).resolve().parent
 out=root/'dist'
 out.mkdir(exist_ok=True)
@@ -32,10 +32,20 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
             if not file.is_file(): continue
             key=file.relative_to(work).as_posix()
             if '/@koromix/koffi-' in key and '/koffi-win32-x64/' not in key: continue
-            if '/node_modules/koffi/' in key and any('/'+d+'/' in key for d in ['src','vendor','doc']):continue
+            if '/node_modules/koffi/' in key and file.suffix not in ('.js','.cjs','.mjs','.json','.txt','.md'):continue
             if file.suffix in ('.map','.lib','.ts'):continue
             z.write(file,key)
         z.writestr('manifest.tsv',''.join(f'{i.filename}\t{i.file_size}\n' for i in z.infolist()))
+    # Load only packaged files in a clean directory, with no source node_modules nearby.
+    with tempfile.TemporaryDirectory() as test, zipfile.ZipFile(payload) as z:
+        for member in z.namelist():
+            if '/node_modules/' not in member or member.startswith(('resources/app/node_modules/koffi/','resources/app/node_modules/@koromix/')):
+                z.extract(member,test)
+        env=dict(os.environ,ELECTRON_RUN_AS_NODE='1')
+        for key in ('NODE_PATH','NODE_OPTIONS'): env.pop(key,None)
+        subprocess.run([str(Path(test)/'electron.exe'),'-e',
+            "require('./screenshot-native.cjs').nativeCapture();require('koffi').load('user32.dll');console.log('Packaged native bridge OK')"],
+            cwd=Path(test)/'resources/app',env=env,check=True,timeout=45)
     cs=work/'launcher.cs'
     cs.write_text((root/'launcher.cs').read_text().replace('PAYLOAD_SHA256',digest(payload)))
     exe=out/'Dumble.exe'

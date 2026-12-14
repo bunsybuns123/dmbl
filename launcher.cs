@@ -107,7 +107,7 @@ internal static class Launcher {
             if (parts.Length != 2) return false;
             string name = parts[0];
             bool critical = name == "electron.exe" ||
-                name == "resources/app/node_modules/koffi/index.cjs" ||
+                name.StartsWith("resources/app/node_modules/koffi/", StringComparison.Ordinal) ||
                 name == "resources/app/node_modules/koffi/package.json" ||
                 name.StartsWith("resources/app/node_modules/@koromix/koffi-win32-x64/", StringComparison.Ordinal) ||
                 (name.StartsWith("resources/app/", StringComparison.Ordinal) &&
