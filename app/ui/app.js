@@ -1,7 +1,7 @@
 "use strict";
 const el = id => document.getElementById(id);
 const storageKey = "dumble-ui-local-v1";
-const defaults = {saved: [], recent: [], events: [], theme: "Dark", motion: "Follow system"};
+const defaults = {saved: [], recent: [], events: [], theme: "Dark", motion: "Full"};
 let state;
 try { state = {...defaults, ...JSON.parse(localStorage.getItem(storageKey) || "{}")}; }
 catch { state = {...defaults}; }

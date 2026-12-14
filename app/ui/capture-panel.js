@@ -3,7 +3,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 function updateMotion(){
  let mode;
  try{mode=JSON.parse(localStorage.getItem("dumble-ui-local-v1"))?.motion;}catch{}
- const enabled=mode==="Full" || (mode!=="Reduced" && !reduced.matches);
+ const enabled=mode==null || mode==="Full" || (mode!=="Reduced" && !reduced.matches);
  document.body.dataset.motion=enabled?"on":"off";
  if(!enabled)document.getAnimations().forEach(a=>a.cancel());
  return enabled;
