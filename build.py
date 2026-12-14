@@ -1,0 +1,44 @@
+"""Build the single-file x64 Windows release using a fresh runtime and locked npm packages."""
+from pathlib import Path
+import hashlib, shutil, subprocess, zipfile, urllib.request, tempfile
+root=Path(__file__).resolve().parent
+out=root/'dist'
+out.mkdir(exist_ok=True)
+def digest(file):
+    with file.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
+expected, name=(root/'electron.sha256').read_text().split()
+archive=out/name
+if not archive.exists():
+    urllib.request.urlretrieve('https://github.com/electron/electron/releases/download/v45.7.0/'+name,archive)
+if digest(archive)!=expected: raise ValueError('Electron checksum mismatch')
+with tempfile.TemporaryDirectory(dir=out) as tmp:
+    work=Path(tmp)
+    app=work/'resources/app'
+    app.mkdir(parents=True)
+    for pattern in ['*.cjs','*.html','package*.json','ui/*.js','ui/*.css','ui/*.html','ui/*.webp','ui/fonts/*.woff2','ui/fonts/*LICENSE.txt']:
+        for file in (root/'app').glob(pattern):
+            dest=app/file.relative_to(root/'app')
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(file,dest)
+    subprocess.run(['npm.cmd','ci','--ignore-scripts','--no-fund','--no-audit','--cpu=x64'],cwd=app,check=True)
+    native=app/'node_modules/@koromix/koffi-win32-x64/win32_x64/koffi.node'
+    if not native.exists(): raise ValueError('Install 64-bit Node.js')
+    payload=out/'runtime.zip'
+    with zipfile.ZipFile(archive) as electron, zipfile.ZipFile(payload,'w',zipfile.ZIP_DEFLATED,compresslevel=5) as z:
+        for info in electron.infolist():
+            if not info.is_dir() and info.filename!='resources/default_app.asar':
+                z.writestr(info.filename,electron.read(info))
+        for file in sorted(app.rglob('*')):
+            if not file.is_file(): continue
+            key=file.relative_to(work).as_posix()
+            if '/@koromix/koffi-' in key and '/koffi-win32-x64/' not in key: continue
+            if '/node_modules/koffi/' in key and any('/'+d+'/' in key for d in ['src','vendor','doc']):continue
+            if file.suffix in ('.map','.lib','.ts'):continue
+            z.write(file,key)
+        z.writestr('manifest.tsv',''.join(f'{i.filename}\t{i.file_size}\n' for i in z.infolist()))
+    cs=work/'launcher.cs'
+    cs.write_text((root/'launcher.cs').read_text().replace('PAYLOAD_SHA256',digest(payload)))
+    exe=out/'Dumble.exe'
+    subprocess.run([r'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe','/nologo','/target:winexe','/platform:x64','/optimize+','/reference:System.IO.Compression.dll','/reference:System.Windows.Forms.dll','/out:'+str(exe),'/resource:'+str(payload)+',runtime.zip',str(cs)],check=True)
+    (out/'Dumble.exe.sha256').write_text(digest(exe)+'  Dumble.exe\n')
+    print(exe,exe.stat().st_size)

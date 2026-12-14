@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-dark="true">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dumble</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><script defer src="ribbon.js"></script><script defer src="sidebar.js"></script>
+</head>
+<body>
+  <div class="ambientScene" aria-hidden="true">
+    <canvas id="ribbon"></canvas>
+  </div>
+  <header class="appHeader" id="sidebar" data-open="false">
+    <button id="fold" aria-expanded="false" aria-controls="navigation" aria-label="Expand sidebar" data-tip="Expand sidebar">
+      <span class="foldBrand" aria-hidden="true">Dumble</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke-dasharray="24 4.27" transform="rotate(-38 12 12)"/>
+        <path class="blade top" d="M10 8l4 4"/><path class="blade bottom" d="M10 16l4-4"/>
+      </svg>
+    </button>
+    <nav id="navigation" aria-label="Main">
+      <a href="#session" data-tip="Session" aria-label="Session">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.2M10 6.5h.2"/></svg><span>Session</span>
+      </a>
+      <a href="#saved" data-tip="Saved sites" aria-label="Saved sites">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></svg><span>Saved sites</span>
+      </a>
+      <a href="#activity" data-tip="Activity" aria-label="Activity">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v5h5M3.3 10a9 9 0 1 1 1.4 7"/><path class="hand" d="M12 7v5l3 2"/></svg><span>Activity</span>
+      </a>
+      <a href="#settings" data-tip="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.5h3.4l.55 2.16 1.36.57 1.92-1.14 2.4 2.4-1.14 1.92.57 1.36 2.14.53v3.4l-2.14.53-.57 1.36 1.14 1.92-2.4 2.4-1.92-1.14-1.36.57-.55 2.16h-3.4l-.55-2.16-1.36-.57-1.92 1.14-2.4-2.4 1.14-1.92-.57-1.36-2.14-.53v-3.4l2.14-.53.57-1.36-1.14-1.92 2.4-2.4 1.92 1.14 1.36-.57Z"/><circle cx="12" cy="12" r="3.3"/></svg><span>Settings</span>
+      </a>
+      <i id="navIndicator" aria-hidden="true"></i>
+    </nav>
+  </header>
+  <div id="tip" hidden aria-hidden="true"></div>
+  <main>
+    <span class="brand">Dumble</span>
+    <p id="notice" role="status" hidden></p>
+    <section id="session" aria-labelledby="sessionTitle">
+      <div class="heading"><div><h1 id="sessionTitle">Start a <span id="sessionWord">session</span>.</h1></div></div>
+      <form id="launch" class="address">
+        <label class="srOnly" for="url">Website address</label>
+        <div class="field">
+          <svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <input id="url" spellcheck="false" required autocomplete="url" inputmode="url" placeholder="Enter a website address">
+          <button type="button" id="paste" class="iconButton" aria-label="Paste address" data-tip="Paste address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 12h6M9 16h4"/></svg></button>
+          <button type="button" id="bookmark" class="iconButton" aria-label="Save website" data-tip="Save website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z"/></svg></button>
+          <button id="startSession" class="primary">Start</button>
+        </div>
+      </form>
+      <div class="listing">
+        <div class="toolbar">
+          <div role="tablist" aria-label="Sites"><button role="tab" id="recentTab" aria-controls="sitesPanel">Recent</button><button role="tab" id="savedTab" aria-controls="sitesPanel">Saved sites</button><i id="indicator" aria-hidden="true"></i></div>
+          <button id="listAction" class="iconButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="clearIcon" d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/><path class="manageIcon" d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h9m5 0h2M11 4v4m-4 2v4m6 2v4"/></svg></button>
+        </div>
+        <div id="sitesPanel" role="tabpanel" tabindex="0"></div>
+      </div>
+    </section>
+    <section id="saved" hidden aria-labelledby="savedTitle">
+      <div class="heading"><h1 id="savedTitle">Saved sites</h1></div>
+      <div class="filters library"><input class="search" id="siteSearch" aria-label="Search saved sites" placeholder="Search saved sites">
+        <button id="add" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add site</button>
+      </div>
+      <div class="rows" id="savedRows"></div>
+    </section>
+    <section id="activity" hidden aria-labelledby="activityTitle">
+      <div class="heading"><div><h1 id="activityTitle">Activity</h1></div><div id="activityActions" class="actions" hidden><button id="copy">Copy</button><button id="export">Export</button><button id="clearActivity" class="textButton">Clear</button></div></div>
+      <div class="filters" id="activityFilters" hidden><input class="search" id="logSearch" aria-label="Search activity" placeholder="Search activity"><select id="logFilter" aria-label="Filter activity"><option>All</option><option>Errors</option></select></div>
+      <p id="copyStatus" class="statusText" role="status" aria-live="polite"></p><div class="rows" id="logRows"></div>
+    </section>
+    <section id="settings" hidden aria-labelledby="settingsTitle">
+      <div class="heading"><h1 id="settingsTitle">Settings</h1></div>
+      <div class="settingsGroup"><h2>Appearance</h2><div class="settingsList">
+        <div class="setting"><div><strong id="themeLabel">Theme</strong><p>Choose your color palette.</p></div><div class="segments" role="radiogroup" aria-labelledby="themeLabel" id="theme"><label><input type="radio" name="theme" value="Light"><span>Light</span></label><label><input type="radio" name="theme" value="Dark"><span>Dark</span></label><label><input type="radio" name="theme" value="System"><span>System</span></label><i aria-hidden="true"></i></div></div>
+        <div class="setting"><div><strong id="motionLabel">Motion</strong><p>Control animation and movement.</p></div><div class="segments" role="radiogroup" aria-labelledby="motionLabel" id="motion"><label><input type="radio" name="motion" value="Full"><span>Full</span></label><label><input type="radio" name="motion" value="Reduced"><span>Reduced</span></label><label><input type="radio" name="motion" value="Follow system"><span>System</span></label><i aria-hidden="true"></i></div></div>
+      </div></div>
+      <div class="settingsGroup"><h2>Keyboard shortcuts</h2><div class="settingsList">
+        <div class="setting"><div><strong>Private ChatGPT</strong><p>Show or hide your private window.</p></div><div class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>F9</kbd></div></div>
+        <div class="setting"><div><strong>Screenshot</strong><p>Copy the active window. Paste with Ctrl+V.</p><p id="screenshotStatus" hidden role="status"></p></div><div class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>F8</kbd></div></div>
+      </div></div>
+      <div class="settingsGroup"><h2>Data management</h2><div class="settingsList"><div class="setting"><div><strong>Recent sites</strong><p>Saved sites are kept separately.</p></div><button id="clearRecent">Clear recent sites</button></div></div></div>
+    </section>
+  </main>
+  <aside class="sessionFeedback" aria-label="Session status"><p id="launchStatus" role="status" aria-live="polite" hidden></p></aside>
+  <dialog id="editor" aria-labelledby="modalTitle"><form id="siteForm">
+    <h2 id="modalTitle">Save site</h2><p class="dialogIntro">Save a website for quick access.</p>
+    <label for="siteName">Name <span class="optional">(optional)</span></label><input id="siteName" autocomplete="off">
+    <label for="siteUrl">Website address</label><input id="siteUrl" spellcheck="false" required placeholder="https://example.com">
+    <div class="dialog-actions"><button type="button" id="cancel">Cancel</button><button class="primary">Save site</button></div>
+  </form></dialog>
+  <dialog id="confirmation" aria-labelledby="confirmationTitle" aria-describedby="confirmationDetail"><form method="dialog">
+    <h2 id="confirmationTitle"></h2><p id="confirmationDetail"></p>
+    <div class="dialog-actions"><button id="confirmationCancel" value="cancel" autofocus>Cancel</button><button id="confirmationAccept" value="confirm" class="danger">Confirm</button></div>
+  </form></dialog>
+  <template id="EditIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-1 12-12-4-4L5 15Z M14 6l4 4"/></svg></template>
+  <template id="RemoveIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></template>
+</body>
+</html>

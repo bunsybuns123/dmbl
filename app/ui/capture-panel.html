@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'">
+<title>Dumble</title>
+<style>
+@font-face{font-family:Source;src:url(fonts/source-sans-3.woff2)}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;overflow:hidden;background:#0b132b;color:#eff8ff;font:15px/1.15 Source,system-ui;user-select:none;--accent:#78e1d4}
+main{height:100%;position:relative;display:grid;grid-template-columns:24px auto 42px;gap:12px;align-items:center;padding:11px 18px 22px;border:1px solid #2b405b;isolation:isolate;overflow:hidden;background:#101e37}
+svg{width:24px;stroke:var(--accent);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#label{font-weight:400;overflow-wrap:anywhere}
+#percent{font-size:13px;color:var(--accent);font-variant-numeric:tabular-nums;text-align:right}
+.track{position:absolute;bottom:15px;left:18px;right:18px;height:2px;background:#354662;border-radius:4px;overflow:hidden}
+#fill{width:100%;height:100%;transform-origin:left;transform:scaleX(0);transition:transform 185ms cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,#4dcabf,#79e3ff,#8886ff,#9aefef);border-radius:4px}
+body[data-state=error]{--accent:#ffb6aa}
+body[data-state=error] #fill{background:var(--accent)}
+main::before{content:"";position:absolute;inset:-14% -4%;z-index:-1;background:url(ribbon-dark.webp) right 52% / 80% 160% no-repeat;opacity:.29;mask-image:linear-gradient(90deg,transparent 25%,black)}
+body[data-motion=on] main::before{animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-3%,4%) scale(1.05)}}
+body[data-motion=on]:not([data-state=error]) #fill::after{content:"";display:block;width:32%;height:100%;background:linear-gradient(90deg,transparent,#fff,transparent);animation:glint 1.65s ease-in-out infinite}
+@keyframes glint{from{transform:translateX(-100%)}75%,100%{transform:translateX(325%)}}
+body[data-motion=off] #fill{transition:none}
+</style>
+<script defer src="capture-panel.js"></script>
+</head>
+<body>
+<main>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4Q3 3 3 4V8 M16 3H20Q21 3 21 4V8 M21 16V20Q21 21 20 21H16 M8 21H4Q3 21 3 20V16"/><path id="mark"/></svg>
+ <span id="label"></span><span id="percent"></span>
+ <div class="track"><div id="fill"></div></div>
+</main>
+</body></html>

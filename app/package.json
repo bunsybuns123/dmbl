@@ -1,0 +1,1 @@
+{"name":"dumble","productName":"Dumble","version":"2.6.0","private":true,"main":"main.cjs","dependencies":{"koffi":"3.5.0","puppeteer-core":"26.1.0"}}
