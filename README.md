@@ -1,6 +1,6 @@
 # Dumble
 
-A Windows screen-sharing companion. Open a website in a separate browser session and keep a persistent ChatGPT workspace available by keyboard.
+A privacy-oriented Windows screen-sharing companion. Open a website in a separate browser session and keep a persistent and fully private ChatGPT workspace available by keyboard.
 
 ## [Download Dumble.exe for Windows x64](https://github.com/bunsybuns123/dmbl/releases/latest/download/Dumble.exe)
 
