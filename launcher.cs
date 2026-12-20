@@ -46,10 +46,14 @@ internal static class Launcher {
             start.CreateNoWindow = true;
             start.EnvironmentVariables.Remove("ELECTRON_RUN_AS_NODE");
             start.EnvironmentVariables.Remove("NODE_OPTIONS");
+            start.EnvironmentVariables["DUMBLE_PORTABLE_EXE"] = Assembly.GetExecutingAssembly().Location;
             // Preserve Electron arguments for diagnostics and normal launch integration.
             start.Arguments = String.Join(" ", Array.ConvertAll(args, Quote));
             // The cache no longer needs a resident launcher to clean up temporary files.
-            using (Process child = Process.Start(start)) { }
+            using (Process child = Process.Start(start)) {
+                string pidFile = Environment.GetEnvironmentVariable("DUMBLE_UPDATE_PID_FILE");
+                if (!String.IsNullOrEmpty(pidFile)) File.WriteAllText(pidFile, child.Id.ToString());
+            }
         } catch (Exception e) {
             if (Array.IndexOf(args, "--prepare-runtime") >= 0) Console.Error.WriteLine(e);
             else MessageBox.Show(e.Message, "Dumble startup failed", MessageBoxButtons.OK, MessageBoxIcon.Error);

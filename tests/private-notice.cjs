@@ -13,7 +13,7 @@ const vm=require('node:vm');
    on(){} isDestroyed(){return false;} loadFile(){} focus(){activations++;} show(){activations++;} restore(){activations++;}
   }
   const electron={app,BrowserWindow,session:{fromPartition:()=>({setPermissionRequestHandler(){},setPermissionCheckHandler(){}})},Menu:{setApplicationMenu(){}},screen:{getPrimaryDisplay:()=>({workAreaSize:{width:1920,height:1080}})},ipcMain:{handle(){},removeHandler(){}},globalShortcut:{register(key,callback){if(key.endsWith('F9')){shortcut=callback;return true;}return captureAvailable;},unregisterAll(){}}};
-  const modules={electron,'./session-launch.cjs':{createSessionLauncher:()=>({shutdown(){}})},'./private-chatgpt.cjs':{createPrivateChatGPT:()=>({toggle:async()=>{if(fail)throw Error('Synthetic protection failure');}})},'./capture-panel.cjs':{createCapturePanel:()=>({warm(){}})}};
+  const modules={electron,'./maintenance.cjs':{attachMaintenance:()=>({record(){}})},'./session-launch.cjs':{createSessionLauncher:()=>({shutdown(){}})},'./private-chatgpt.cjs':{createPrivateChatGPT:()=>({toggle:async()=>{if(fail)throw Error('Synthetic protection failure');}})},'./capture-panel.cjs':{createCapturePanel:()=>({warm(){}})}};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../app/main.cjs'),'utf8'),{require:name=>modules[name]||require(name),__dirname:path.join(__dirname,'../app'),process,console:{error(){}}});
   await new Promise(resolve=>setImmediate(resolve));
   await shortcut();

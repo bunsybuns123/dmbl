@@ -1,4 +1,4 @@
-const {app, BrowserWindow, session, Menu, screen, globalShortcut, ipcMain} = require('electron');
+const {app, BrowserWindow, session, Menu, screen, globalShortcut, ipcMain,dialog} = require('electron');
 const path = require('node:path');
 const secure = {sandbox:true, contextIsolation:true, nodeIntegration:false};
 const sessions=require('./session-launch.cjs').createSessionLauncher();
@@ -6,6 +6,8 @@ let privateChatGPT;
 let privateShortcutAvailable = false;
 let screenshotShortcutAvailable=false,screenshotter,screenshotError=null,pendingScreenshot,privateTogglePending=false;
 let panel;
+let maintenance;
+const record=(component,event,fields)=>maintenance?.record(component,event,fields);
 let home,homeReady=false,privateWindowError='',shortcutNotice='';
 function updateLauncherNotice(){
  if(!homeReady || !home || home.isDestroyed())return;
@@ -26,8 +28,9 @@ async function captureScreenshot(){
   screenshotError=null;
   pendingScreenshot=screenshotter.capture().finally(()=>{pendingScreenshot=null;});
   return await pendingScreenshot;
- }catch{
+ }catch(error){
   screenshotError='Screenshot capture is unavailable.';
+  record('capture','failure',{error});
   showProgress({state:'error',label:screenshotError,percent:0});
  }
 }
@@ -40,8 +43,10 @@ async function togglePrivateChatGPT() {
   await pendingScreenshot;
   privateChatGPT ||= require('./private-chatgpt.cjs').createPrivateChatGPT({koffiPath:process.env.DUMBLE_KOFFI_PATH});
   await privateChatGPT.toggle();
+  record('private','toggle');
   privateWindowError='';updateLauncherNotice();
- } catch {
+ } catch(error) {
+  record('private','failure',{error});
   privateWindowError='Private ChatGPT could not open safely. Restart Dumble and try again. If this continues, download a fresh copy of Dumble.';
   updateLauncherNotice();
   console.error('Protected ChatGPT unavailable; no unprotected fallback opened.');
@@ -60,7 +65,8 @@ else app.whenReady().then(()=>{
   const {width, height} = screen.getPrimaryDisplay().workAreaSize;
   home = new BrowserWindow({width:Math.min(800, width - 32),height:Math.min(560, height - 64),minWidth:480,minHeight:420,
     useContentSize:true,backgroundColor:'#0b132b',webPreferences:{...secure,preload:path.join(__dirname,'home-preload.cjs')}});
-  const browse=url=>sessions.start(url,phase=>{if(!home.isDestroyed())home.webContents.send('dumble-session-status',phase);});
+  maintenance=require('./maintenance.cjs').attachMaintenance({app,home,ipcMain,dialog});
+  const browse=async url=>{const started=Date.now();const result=await sessions.start(url,phase=>{record('browser','state',{level:'debug'});if(!home.isDestroyed())home.webContents.send('dumble-session-status',phase);});record('browser',result.ok?'ready':'failure',{durationMs:Date.now()-started});return result;};
   ipcMain.handle('dumble-start-session',(event,url)=>{
     if(event.sender!==home.webContents||event.senderFrame!==home.webContents.mainFrame)throw Error('Invalid sender');
     return browse(url);

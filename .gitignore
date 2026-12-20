@@ -20,6 +20,7 @@
 !/chrome.sha256
 !/check-*.cjs
 !/BUGFIX-NOTES.md
-!/REGRESSION-2026-12-20.md
 !/tests/
 !/tests/*.cjs
+!/tools/
+!/tools/sign-release.cjs
