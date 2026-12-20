@@ -15,6 +15,7 @@ input.once('line',async raw=>{
       args:['--start-maximized'],ignoreDefaultArgs:['--disable-extensions','--disable-popup-blocking']});
     browser.on('disconnected',()=>process.exit(0));
     const [page] = await browser.pages();
+    await page.evaluateOnNewDocument(require('./focus-compat.cjs'));
     report('loading');
     await page.goto(url.href,{waitUntil:'domcontentloaded',timeout:60000});
     report('ready');

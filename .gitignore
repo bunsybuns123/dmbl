@@ -17,3 +17,9 @@
 !/app/ui/fonts/
 !/app/ui/fonts/*.woff2
 !/app/ui/fonts/*LICENSE.txt
+!/chrome.sha256
+!/check-*.cjs
+!/BUGFIX-NOTES.md
+!/REGRESSION-2026-12-20.md
+!/tests/
+!/tests/*.cjs

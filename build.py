@@ -11,6 +11,11 @@ archive=out/name
 if not archive.exists():
     urllib.request.urlretrieve('https://github.com/electron/electron/releases/download/v45.7.0/'+name,archive)
 if digest(archive)!=expected: raise ValueError('Electron checksum mismatch')
+browser_expected, browser_name=(root/'chrome.sha256').read_text().split()
+browser_archive=out/browser_name
+if not browser_archive.exists():
+    urllib.request.urlretrieve('https://storage.googleapis.com/chrome-for-testing-public/159.0.8154.59/win64/chrome-win64.zip',browser_archive)
+if digest(browser_archive)!=browser_expected: raise ValueError('Chrome checksum mismatch')
 with tempfile.TemporaryDirectory(dir=out) as tmp:
     work=Path(tmp)
     app=work/'resources/app'
@@ -28,6 +33,9 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
         for info in electron.infolist():
             if not info.is_dir() and info.filename!='resources/default_app.asar':
                 z.writestr(info.filename,electron.read(info))
+        with zipfile.ZipFile(browser_archive) as browser:
+            for info in browser.infolist():
+                if not info.is_dir(): z.writestr('resources/'+info.filename,browser.read(info))
         for file in sorted(app.rglob('*')):
             if not file.is_file(): continue
             key=file.relative_to(work).as_posix()
