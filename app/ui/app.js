@@ -326,7 +326,7 @@ function switchTab(next) {
 
 function navigate() {
   const target = location.hash.slice(1);
-  const page = ["saved","activity","settings"].includes(target) ? target : "session";
+  const page = ["saved","activity","updates","settings"].includes(target) ? target : "session";
   const changed = visiblePage && visiblePage !== page;
   if (changed) {
     stopTyping();
@@ -350,7 +350,7 @@ function navigate() {
   render();
   updateIndicators(!!changed);
   if (changed) {
-    const order=["session","saved","activity","settings"];
+    const order=["session","saved","activity","updates","settings"];
     reveal(el(page),Math.sign(order.indexOf(page)-order.indexOf(visiblePage)));
   }
   if (visiblePage !== page && (page==="saved" || page==="session")) {

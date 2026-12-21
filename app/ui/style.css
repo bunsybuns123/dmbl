@@ -230,3 +230,23 @@ main{transition:filter .16s ease-out}
 .diagnosticToggle input:checked+span::after{transform:translateX(16px);background:var(--panel)}
 .diagnosticToggle input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
 #diagnosticText{white-space:pre-wrap;overflow:auto;max-height:50vh;overflow-wrap:anywhere;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--ink);font:12px/1.6 Consolas,monospace;user-select:text}
+
+/* Updates share the launcher alignment, controls and navigation motion. */
+.updatePrompt{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px;margin-bottom:24px;border:1px solid var(--hair);border-radius:12px;background:color-mix(in srgb,var(--panel) 87%,transparent);font-size:14px}
+.updatePromptCopy{flex:1;min-width:180px}
+.updatePrompt{flex:none;align-self:flex-start;width:100%;max-width:820px}
+main:has(#session[hidden]) .updatePrompt{width:calc(100% - 12px);max-width:808px}
+.updatePrompt p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.updateActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.updatePrompt button{font-size:13px}
+.releaseNotes{margin-top:24px}
+.releaseNotes h2{font-size:15px;margin-bottom:9px}
+.releaseVersion{font-size:13px;color:var(--muted);margin:0 0 12px}
+#releaseNotesText{font:inherit;font-size:14px;line-height:1.65;overflow-wrap:anywhere;user-select:text;cursor:text}
+#updatesNav[data-available=true]{color:#258359;background:color-mix(in srgb,#258359 10%,transparent)}
+:root[data-dark=true] #updatesNav[data-available=true]{color:#83d9ab;background:color-mix(in srgb,#83d9ab 10%,transparent)}
+.appHeader[data-open=true] nav a:nth-child(5) span{transition-delay:133ms}
+@media(hover:hover) and (pointer:fine){nav [href="#updates"]:hover svg{transform:translateY(-1px) scale(1.09)}}
+@media(max-width:600px){.updatePrompt{padding:13px;gap:12px}.updateActions{width:100%;justify-content:flex-end}}
+
+#releaseNotesText p,#releaseNotesText ul{margin:0 0 12px}#releaseNotesText ul{padding-left:22px}#releaseNotesText li+li{margin-top:5px}#releaseNotesText h3{font-size:14px;font-weight:600;margin:20px 0 8px}

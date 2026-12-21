@@ -26,6 +26,9 @@
       <a href="#activity" data-tip="Activity" aria-label="Activity">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v5h5M3.3 10a9 9 0 1 1 1.4 7"/><path class="hand" d="M12 7v5l3 2"/></svg><span>Activity</span>
       </a>
+      <a id="updatesNav" href="#updates" data-tip="Updates" aria-label="Updates">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg><span>Updates</span>
+      </a>
       <a href="#settings" data-tip="Settings" aria-label="Settings">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.5h3.4l.55 2.16 1.36.57 1.92-1.14 2.4 2.4-1.14 1.92.57 1.36 2.14.53v3.4l-2.14.53-.57 1.36 1.14 1.92-2.4 2.4-1.92-1.14-1.36.57-.55 2.16h-3.4l-.55-2.16-1.36-.57-1.92 1.14-2.4-2.4 1.14-1.92-.57-1.36-2.14-.53v-3.4l2.14-.53.57-1.36-1.14-1.92 2.4-2.4 1.92 1.14 1.36-.57Z"/><circle cx="12" cy="12" r="3.3"/></svg><span>Settings</span>
       </a>
@@ -36,7 +39,7 @@
   <main>
     <span class="brand">Dumble</span>
     <p id="notice" role="status" hidden></p>
-      <div id="updateBanner" class="setting" hidden><p id="updateOffer" role="status"></p><button id="bannerUpdate">Update now</button><button id="updateLater">Later</button></div>
+    <aside id="updateBanner" class="updatePrompt" aria-label="Software update" hidden><div class="updatePromptCopy"><strong id="updateOffer" role="status" aria-live="polite"></strong><p>A new version is ready when you are.</p></div><div class="updateActions"><button id="updateLater">Later</button><button id="bannerUpdate" class="primary">Update now</button></div></aside>
     <section id="session" aria-labelledby="sessionTitle">
       <div class="heading"><div><h1 id="sessionTitle">Start a <span id="sessionWord">session</span>.</h1></div></div>
       <form id="launch" class="address">
@@ -69,11 +72,13 @@
       <div class="filters" id="activityFilters" hidden><input class="search" id="logSearch" aria-label="Search activity" placeholder="Search activity"><select id="logFilter" aria-label="Filter activity"><option>All</option><option>Errors</option></select></div>
       <p id="copyStatus" class="statusText" role="status" aria-live="polite"></p><div class="rows" id="logRows"></div>
     </section>
+    <section id="updates" hidden aria-labelledby="updatesTitle">
+      <div class="heading"><h1 id="updatesTitle">Updates</h1></div>
+      <div class="settingsList updateSummary"><div class="setting"><div><strong id="currentVersion">Dumble</strong><p id="updateStatus" role="status" aria-live="polite">Checking update status...</p><p>Updates restart Dumble only after your approval.</p></div><div class="settingActions"><button id="checkUpdates">Check for updates</button><button id="installUpdate" class="primary" hidden>Update now</button></div></div></div>
+      <div class="releaseNotes"><h2 id="releaseNotesTitle">Release notes</h2><p id="releaseNotesVersion" class="releaseVersion"></p><div id="releaseNotesText">Release notes will appear after checking for updates.</div></div>
+    </section>
     <section id="settings" hidden aria-labelledby="settingsTitle">
       <div class="heading"><h1 id="settingsTitle">Settings</h1></div>
-      <div class="settingsGroup"><h2>Updates</h2><div class="settingsList">
-        <div class="setting"><div><strong>App updates</strong><p id="updateStatus" role="status">Checking update status?</p><p>Stable releases. Download and restart when you approve.</p></div><div class="settingActions"><button id="checkUpdates">Check for updates</button><button id="installUpdate" hidden>Update now</button></div></div>
-      </div></div>
       <div class="settingsGroup"><h2>Diagnostics</h2><div class="settingsList">
         <div class="setting"><div><strong>Diagnostic report</strong><p>Preview technical logs before saving a ZIP.</p><p>No websites, conversations, screenshots or credentials.</p><p>Seven days of logs, up to 20 MB.</p><p id="diagnosticsStatus" role="status"></p></div><button id="previewDiagnostics">View logs</button></div>
         <div class="setting"><div><strong id="detailedLabel">Detailed diagnostics</strong><p>Additional technical events until restart.</p></div><label class="diagnosticToggle"><input id="detailedLogs" type="checkbox" role="switch" aria-labelledby="detailedLabel"><span aria-hidden="true"></span></label></div>

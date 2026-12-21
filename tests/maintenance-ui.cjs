@@ -8,13 +8,14 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
    window.testCalls=[];window.testUpdate=null;
    window.dumbleMaintenance={status:async()=>({update:{status:'idle'},diagnostics:{detailed:false}}),check:async()=>{testCalls.push('check');return {status:'available',version:'2.6.6'};},install:async()=>testCalls.push('install'),preview:async()=>({text:'Synthetic diagnostic log\n<not-html>',bytes:40}),save:async()=>{testCalls.push('save');return {canceled:false};},detailed:async value=>testCalls.push(['detailed',value]),onUpdate:callback=>{window.testUpdate=callback;}};
   });
-  await page.goto(pathToFileURL(path.resolve(__dirname,'../app/ui/index.html')).href+'#settings');
-  await page.waitForSelector('#settings:not([hidden])');
+  await page.goto(pathToFileURL(path.resolve(__dirname,'../app/ui/index.html')).href+'#updates');
+  await page.waitForSelector('#updates:not([hidden])');
   await page.click('#checkUpdates');await page.waitForFunction(()=>document.getElementById('updateStatus').textContent.includes('2.6.6'));
   assert.equal(await page.$eval('#updateBanner',el=>el.hidden),false);
   await page.click('#updateLater');assert.equal(await page.$eval('#updateBanner',el=>el.hidden),true);
   await page.evaluate(()=>testUpdate({status:'available',version:'2.6.6'}));assert.equal(await page.$eval('#updateBanner',el=>el.hidden),true);
   assert.equal(await page.$eval('#installUpdate',el=>el.hidden),false);await page.click('#installUpdate');
+  await page.click('nav a[href="#settings"]');await page.waitForSelector('#settings:not([hidden])');
   await page.click('#detailedLogs');await page.click('#previewDiagnostics');
   await page.waitForSelector('#diagnosticPreview[open]');assert.equal(await page.$eval('#diagnosticText',el=>el.textContent),'Synthetic diagnostic log\n<not-html>');assert.equal(await page.$('#diagnosticText not-html'),null);
   await page.click('#saveDiagnostics');await page.waitForFunction(()=>document.getElementById('diagnosticSaveStatus').textContent.includes('saved'));

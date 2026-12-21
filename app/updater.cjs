@@ -9,21 +9,29 @@ async function json(url){
 }
 function run(file,args,options={}){return new Promise((resolve,reject)=>{const child=spawn(file,args,{windowsHide:true,...options});const timer=setTimeout(()=>{child.kill();reject(Error('Update preparation timed out'));},120000);child.once('error',e=>{clearTimeout(timer);reject(e);});child.once('exit',code=>{clearTimeout(timer);code===0?resolve():reject(Error('Update preparation failed'));});});}
 function createUpdater({currentVersion,onState=()=>{},quit=()=>{},log=()=>{}}){
- let current={status:'idle'},busy=false,timer,available;
- const state=()=>({...current});
+ let current={status:'idle'},busy=false,timer,available,releaseDetails={releaseNotes:'',notesVersion:null};
+ const state=()=>({...releaseDetails,...current,currentVersion});
+ // Release text is display-only, bounded plain text. The renderer must use textContent.
+ const notes=value=>typeof value==='string'?value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,'').slice(0,20000):'';
  function set(value){current=value;onState(state());log('updater',value.status);}
  async function check(){
   if(busy)return state();busy=true;set({status:'checking'});
   try{
    const release=await json(API);
    if(release.draft||release.prerelease||!/^v\d+\.\d+\.\d+$/.test(release.tag_name))throw Error('Invalid stable release');
-   if(!newer(release.tag_name.slice(1),currentVersion)){available=null;set({status:'idle'});return state();}
+   if(!newer(release.tag_name.slice(1),currentVersion)){
+    available=null;
+    releaseDetails=release.tag_name.slice(1)===currentVersion?{releaseNotes:notes(release.body),notesVersion:currentVersion}:{releaseNotes:'',notesVersion:null};
+    set({status:'idle'});return state();
+   }
    const asset=release.assets?.find(a=>a.name==='update.json');
    const expected=`https://github.com/bunsybuns123/dmbl/releases/download/${release.tag_name}/update.json`;
    if(!asset||asset.browser_download_url!==expected)throw Error('Signed update metadata unavailable');
    const envelope=await json(expected),manifest=verify(envelope,key,currentVersion);
    if(manifest.version!==release.tag_name.slice(1))throw Error('Release version mismatch');
-   available={envelope,manifest};set({status:'available',version:manifest.version});
+   available={envelope,manifest};
+   releaseDetails={releaseNotes:notes(release.body),notesVersion:manifest.version};
+   set({status:'available',version:manifest.version});
   }catch{set({status:'error',error:'Could not verify an update. Your current version is unchanged. Try again later.'});}
   finally{busy=false;}return state();
  }

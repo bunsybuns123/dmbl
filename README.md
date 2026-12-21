@@ -2,7 +2,7 @@
 
 A Windows screen-sharing companion. Open a website in a separate browser session and keep a persistent ChatGPT workspace available by keyboard.
 
-The local 2.7.0 candidate adds portable updates and diagnostic reports.
+Dumble 2.7.2 adds a dedicated Updates tab with version details and release notes.
 
 ## [Download Dumble.exe for Windows x64](https://github.com/bunsybuns123/dmbl/releases/latest/download/Dumble.exe)
 
@@ -32,7 +32,7 @@ The current distribution targets Windows 11 x64. Windows on ARM, different graph
 
 ## Updates and diagnostics
 
-Dumble checks GitHub stable releases at startup and daily while running. An available update appears in the launcher and Settings. Choose Later to keep working, or approve downloading and restarting. The updater verifies signed release metadata and the executable hash, keeps the previous executable during replacement and restores it if startup confirmation fails. Settings and sign-in data remain in the existing user-data directory.
+Dumble checks GitHub stable releases at startup and daily while running. An available update appears in the launcher and the Updates tab. The sidebar icon gains a green hue until the update is installed. Updates shows the current version and relevant release notes. Choose Later to keep working, or approve downloading and restarting. The updater verifies signed release metadata and the executable hash, keeps the previous executable during replacement and restores it if startup confirmation fails. Settings and sign-in data remain in the existing user-data directory.
 
 Settings includes diagnostic logs, an optional detailed mode that resets at restart, and a report preview with Save ZIP. Technical logs expire after seven days and are capped at 20 MB. Reports omit website addresses, conversation content, credentials, screenshots and user/machine names. Reports are saved locally and never sent automatically.
 
