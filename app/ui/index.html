@@ -40,7 +40,7 @@
     <span class="brand">Dumble</span>
     <p id="notice" role="status" hidden></p>
     <aside id="updateSuccess" class="updatePrompt" hidden><p id="updateSuccessText" role="status" aria-live="polite"></p><button id="dismissUpdateSuccess">Dismiss</button></aside>
-    <aside id="updateBanner" class="updatePrompt" aria-label="Software update" hidden><div class="updatePromptCopy"><strong id="updateOffer" role="status" aria-live="polite"></strong><p id="updatePromptDetail">A new version is ready when you are.</p></div><div class="updateActions"><button id="updateLater">Later</button><button id="bannerUpdate" class="primary">Update now</button></div></aside>
+    <aside id="updateBanner" class="updatePrompt" aria-label="Software update" hidden><div class="updatePromptCopy"><strong id="updateOffer" role="status" aria-live="polite"></strong><p id="updatePromptDetail">A new version is ready when you are.</p></div><div class="updateActions"><button id="updateLater">Later</button><button id="bannerUpdate" class="primary">Update now</button></div><button id="openUpdateProgress" hidden>View update</button></aside>
     <section id="session" aria-labelledby="sessionTitle">
       <div class="heading"><div><h1 id="sessionTitle">Start a <span id="sessionWord">session</span>.</h1></div></div>
       <form id="launch" class="address">
@@ -76,7 +76,13 @@
     <section id="updates" hidden aria-labelledby="updatesTitle">
       <div class="heading"><h1 id="updatesTitle">Updates</h1></div>
       <div class="settingsList updateSummary"><div class="setting"><div><strong id="currentVersion">Dumble</strong><p id="updateStatus" role="status" aria-live="polite">Checking update status...</p><p>Updates restart Dumble only after your approval.</p></div><div class="settingActions"><button id="checkUpdates">Check for updates</button><button id="installUpdate" class="primary" hidden>Update now</button></div></div></div>
-      <progress id="updateProgress" max="100" value="0" aria-label="Update download progress" hidden></progress>
+      <div id="updateWork" class="settingsList updateWork" hidden aria-labelledby="updateStage">
+        <div class="setting updateStageHeading"><div><strong id="updateStage" role="status" aria-live="polite"></strong><p id="updateStageDetail"></p></div><span id="updatePercent" class="updatePercent" hidden aria-hidden="true"></span></div>
+        <ol id="updateStages" class="updateStages" aria-label="Update stages"><li data-stage="downloading">Download</li><li data-stage="verifying">Verify</li><li data-stage="preparing">Prepare</li><li data-stage="installing">Restart</li></ol>
+        <progress id="updateProgress" max="100" value="0" aria-label="Update download progress" hidden></progress>
+        <div id="updateMetrics" class="updateMetrics" hidden><span id="updateTransfer"></span><span id="updateSpeed" hidden></span><span id="updateEta" hidden></span></div>
+        <div class="setting updateWorkActions"><p id="updateWorkHint">You can cancel before Dumble restarts.</p><div class="settingActions"><button id="saveUpdateDiagnostics" hidden>Save diagnostic report</button><button id="cancelUpdate">Cancel</button><button id="retryUpdate" class="primary" hidden>Retry</button></div></div>
+      </div>
       <div class="releaseNotes"><h2 id="releaseNotesTitle">Release notes</h2><p id="releaseNotesVersion" class="releaseVersion"></p><div id="releaseNotesText">Release notes will appear after checking for updates.</div></div>
     </section>
     <section id="settings" hidden aria-labelledby="settingsTitle">

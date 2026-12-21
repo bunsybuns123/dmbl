@@ -67,7 +67,7 @@ else app.whenReady().then(()=>{
   home = new BrowserWindow({width:Math.min(800, width - 32),height:Math.min(560, height - 64),minWidth:480,minHeight:420,
     useContentSize:true,backgroundColor:'#0b132b',webPreferences:{...secure,preload:path.join(__dirname,'home-preload.cjs')}});
   maintenance=require('./maintenance.cjs').attachMaintenance({app,home,ipcMain,dialog});
-  const browse=async url=>{const started=Date.now();const result=await sessions.start(url,phase=>{record('browser','state',{level:'debug'});if(!home.isDestroyed())home.webContents.send('dumble-session-status',phase);});record('browser',result.ok?'ready':'failure',{durationMs:Date.now()-started});return result;};
+  const browse=async url=>{if(maintenance?.isInstalling?.())return {ok:false,error:'Dumble is preparing an update. Wait for it to finish or cancel from Updates.'};const started=Date.now();const result=await sessions.start(url,phase=>{record('browser','state',{level:'debug'});if(!home.isDestroyed())home.webContents.send('dumble-session-status',phase);});record('browser',result.ok?'ready':'failure',{durationMs:Date.now()-started});return result;};
   ipcMain.handle('dumble-start-session',(event,url)=>{
     if(event.sender!==home.webContents||event.senderFrame!==home.webContents.mainFrame)throw Error('Invalid sender');
     return browse(url);

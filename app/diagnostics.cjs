@@ -8,6 +8,7 @@ const LOG_NAME=/^diagnostic-\d{13}-\d+\.jsonl$/;
 const version=value=>typeof value==='string'&&/^\d+(?:\.\d+){0,4}(?:-[a-zA-Z0-9.]+)?$/.test(value)?value:undefined;
 function safeFields(fields={}){
  const result={};
+ if(['checking','available','downloading','verifying','preparing','installing','cancelling','cancelled','error','idle'].includes(fields.stage))result.stage=fields.stage;
  for(const key of ['durationMs','attempt','bytes','affinity','exitCode','nativeCode','httpStatus'])if(Number.isFinite(fields[key]))result[key]=fields[key];
  for(const key of ['available','visible','protected','enabled','success'])if(typeof fields[key]==='boolean')result[key]=fields[key];
  for(const key of ['version','targetVersion']){const value=version(fields[key]);if(value)result[key]=value;}

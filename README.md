@@ -2,7 +2,7 @@
 
 A Windows screen-sharing companion. Open a website in a separate browser session and keep a persistent ChatGPT workspace available by keyboard.
 
-Dumble 2.7.3 adds protected ChatGPT loading feedback and clearer update progress.
+Dumble 2.7.4 adds an integrated update progress view with cancellation and recovery controls.
 
 ## [Download Dumble.exe for Windows x64](https://github.com/bunsybuns123/dmbl/releases/latest/download/Dumble.exe)
 
@@ -47,5 +47,7 @@ On Windows x64 install Python 3.11+, x64 Node.js 22.12+ with npm, and .NET Frame
 The build verifies the pinned Electron and Chrome for Testing archives, installs locked dependencies with lifecycle scripts disabled and produces dist/Dumble.exe and its SHA-256 file. Only publish the executable and checksum. Third-party components retain their own licenses. Font licenses are included in app/ui/fonts.
 
 Choosing Later dismisses the prominent prompt for that release across restarts, while the sidebar indicator remains. The Updates tab has a single action area. Downloads show measured percentages, followed by verification, preparation and restart stages. Dumble remembers the launcher tab and shows a brief completion message. Website sessions are never reopened automatically. Full motion remains the default.
+
+The Updates view shows downloaded bytes, transfer speed and an estimated time remaining when the transfer rate is stable. Verification and preparation use named stages instead of an invented overall percentage. Cancel is available until the updater hands off executable replacement. Retry downloads a fresh copy. Failures remain visible with Retry, Cancel and Save diagnostic report. Closing Dumble during a cancellable update waits for cancellation cleanup. New sessions are temporarily blocked during verification, preparation and restart. Cancellation during runtime extraction can leave an unused temporary runtime cache folder; it does not replace the current executable.
 
 Private ChatGPT shows its protected local loading surface before embedded-browser setup and network loading. The loading acknowledgement uses the same window protection as the private content and can be hidden while loading. This improves feedback timing and does not guarantee faster website/network responses or exclusion by every capture method.

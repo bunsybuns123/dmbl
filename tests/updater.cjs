@@ -28,12 +28,17 @@ assert.throws(()=>newer('2.8.0-beta','2.7.0'));assert.equal(newer('2.10.0','2.9.
   await u.check();assert.equal(u.state().status,'error');
  }finally{global.fetch=original;u.dispose();}
  // Exercise real verification with a test-only trust key, without changing production trust.
- const vm=require('node:vm'),path=require('node:path'),module={exports:{}};
- vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../app/updater.cjs'),'utf8'),{module,exports:module.exports,require:name=>name==='./update-public-key.cjs'?key:name.startsWith('./')?require(path.join(__dirname,'../app',name)):require(name),fetch:(...args)=>global.fetch(...args),Buffer,AbortSignal,setTimeout,clearTimeout,setInterval,clearInterval,process});
+ const vm=require('node:vm'),path=require('node:path'),module={exports:{}};let scheduledCheck;
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../app/updater.cjs'),'utf8'),{module,exports:module.exports,require:name=>name==='./update-public-key.cjs'?key:name.startsWith('./')?require(path.join(__dirname,'../app',name)):require(name),fetch:(...args)=>global.fetch(...args),Buffer,AbortSignal,setTimeout,clearTimeout,setInterval:(callback,ms)=>{scheduledCheck=callback;return setInterval(callback,ms);},clearInterval,process});
  const test=module.exports.createUpdater({currentVersion:'2.7.0'});
  try{
   global.fetch=async url=>new Response(JSON.stringify(url.includes('api.github.com')?{draft:false,prerelease:false,tag_name:'v2.8.0',body:'<script>display as text</script>\n'+ 'x'.repeat(21000),assets:[{name:'update.json',browser_download_url:'https://github.com/bunsybuns123/dmbl/releases/download/v2.8.0/update.json'}]}:sign(manifest)));
   await test.check();assert.equal(test.state().status,'available');assert.equal(test.state().currentVersion,'2.7.0');assert.equal(test.state().version,'2.8.0');assert.equal(test.state().notesVersion,'2.8.0');assert.equal(test.state().releaseNotes.length,20000);
+  test.start();await new Promise(setImmediate);assert.equal(test.state().status,'available');
+  let failedChecks=0;global.fetch=async()=>{failedChecks++;throw Error('Offline');};
+  await test.check();assert.equal(test.state().failedStage,'checking');assert.equal(test.state().retryable,false);
+  scheduledCheck();await new Promise(setImmediate);assert.equal(failedChecks,1); // Automatic checks retain the visible error until an explicit retry.
+  await test.install();assert.equal(test.state().status,'error'); // Failed checks must not retain an old offer.
   global.fetch=async()=>new Response(JSON.stringify({draft:false,prerelease:false,tag_name:'v2.6.0',body:'Older release'}));
   await test.check();assert.equal(test.state().releaseNotes,'');assert.equal(test.state().notesVersion,null);
  }finally{global.fetch=original;test.dispose();}

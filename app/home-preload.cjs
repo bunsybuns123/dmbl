@@ -3,6 +3,7 @@ contextBridge.exposeInMainWorld('dumbleMaintenance',{
  status:()=>ipcRenderer.invoke('dumble-maintenance','status'),
  check:()=>ipcRenderer.invoke('dumble-maintenance','check'),
  install:()=>ipcRenderer.invoke('dumble-maintenance','install'),
+ cancel:()=>ipcRenderer.invoke('dumble-maintenance','cancel'),
  preview:()=>ipcRenderer.invoke('dumble-maintenance','preview'),
  save:()=>ipcRenderer.invoke('dumble-maintenance','save'),
  detailed:value=>ipcRenderer.invoke('dumble-maintenance','detailed',value===true),

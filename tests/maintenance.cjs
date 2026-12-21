@@ -1,14 +1,14 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 (async()=>{
- let handler,loaded,closed,options,installs=0,started=0,ready=0,disposed=0,diagnosticsClosed=0,detailed=false,previewId=0,removed=0,checks=0;
- const records=[],exports=[],sent=[];
+ let handler,loaded,closed,closing,options,installs=0,started=0,ready=0,disposed=0,diagnosticsClosed=0,detailed=false,previewId=0,removed=0,checks=0,closeRequests=0;
+ const records=[],exports=[],sent=[];let cancels=0,state={status:'available',version:'2.6.6'};
  const diagnostics={record:(...args)=>records.push(args),status:()=>({detailed}),setDetailed:value=>{detailed=value;},preview:()=>({text:'report '+(++previewId),bytes:42}),exportZip:(file,report)=>exports.push({file,report}),close:()=>diagnosticsClosed++,updateSystem:()=>{}};
- const updater={state:()=>({status:'available',version:'2.6.6'}),check:async()=>checks++,install:async()=>installs++,markReady:()=>ready++,start:()=>started++,dispose:()=>disposed++};
+ const updater={state:()=>state,check:async()=>checks++,install:async()=>installs++,cancel:async()=>cancels++,markReady:()=>ready++,start:()=>started++,dispose:()=>disposed++};
  const sandbox={require:name=>name==='./diagnostics.cjs'?{createDiagnostics:()=>diagnostics}:name==='./updater.cjs'?{createUpdater:args=>{options=args;return updater;}}:require(name),module:{exports:{}},process};
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../app/maintenance.cjs'),'utf8'),sandbox);
- const home={isDestroyed:()=>false,webContents:{mainFrame:{},send:(...args)=>sent.push(args),once:(name,fn)=>{assert.equal(name,'did-finish-load');loaded=fn;}},on:(name,fn)=>{assert.equal(name,'closed');closed=fn;}};
+ const home={isDestroyed:()=>false,close:()=>closeRequests++,webContents:{mainFrame:{},send:(...args)=>sent.push(args),once:(name,fn)=>{assert.equal(name,'did-finish-load');loaded=fn;}},on:(name,fn)=>{if(name==='close')closing=fn;else{assert.equal(name,'closed');closed=fn;}}};
  const dialog={showMessageBox:async()=>({response:0}),showSaveDialog:async()=>({canceled:false,filePath:'report.zip'})};
- sandbox.module.exports.attachMaintenance({home,dialog,app:{getPath:()=>'/synthetic',getVersion:()=> '2.6.5',quit:()=>{}},ipcMain:{handle:(name,fn)=>{assert.equal(name,'dumble-maintenance');handler=fn;},removeHandler:()=>removed++}});
+ const maintenance=sandbox.module.exports.attachMaintenance({home,dialog,app:{getPath:()=>'/synthetic',getVersion:()=> '2.6.5',quit:()=>{}},ipcMain:{handle:(name,fn)=>{assert.equal(name,'dumble-maintenance');handler=fn;},removeHandler:()=>removed++}});
  const event={sender:home.webContents,senderFrame:home.webContents.mainFrame};
  await assert.rejects(handler({sender:{},senderFrame:event.senderFrame},'install'),/Invalid sender/);
  await assert.rejects(handler({sender:event.sender,senderFrame:{}},'preview'),/Invalid sender/);
@@ -18,6 +18,14 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
  dialog.showMessageBox=()=>new Promise(resolve=>{consent=resolve;});
  const pending=handler(event,'install');await handler(event,'install');assert.equal(installs,0);
  consent({response:1});await pending;assert.equal(installs,1);
+ dialog.showMessageBox=async()=>({response:1});
+ state={status:'error',retryable:false};await handler(event,'install');assert.equal(installs,1);
+ state={status:'error',retryable:true};await handler(event,'install');assert.equal(installs,2);
+ state={status:'cancelled',retryable:true};await handler(event,'install');assert.equal(installs,3);
+ state={status:'downloading',retryable:true};await handler(event,'install');assert.equal(installs,3);assert.equal(maintenance.isInstalling(),false);
+ state={status:'preparing'};assert.equal(maintenance.isInstalling(),true);
+ await handler(event,'cancel');assert.equal(cancels,1);
+ await assert.rejects(handler({sender:{},senderFrame:event.senderFrame},'cancel'),/Invalid sender/);
  assert.equal((await handler(event,'detailed',true)).detailed,true);
  await handler(event,'check');assert.equal(checks,1);
  await assert.rejects(handler(event,'save'),/Preview/);
@@ -27,7 +35,11 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
  const saving=handler(event,'save');await handler(event,'preview');select({canceled:false,filePath:'report.zip'});await saving;
  assert.equal(exports[0].report.text,'report 1','Save must retain the report shown before opening the dialog');
  dialog.showSaveDialog=async()=>({canceled:true});await handler(event,'save');assert.equal(exports.length,1);
- options.onState({status:'error'});assert(records.some(args=>args[0]==='updater'&&args[1]==='failure'));assert.equal(sent[0][0],'dumble-update');
+ options.onState({status:'error',failedStage:'preparing'});assert(records.some(args=>args[0]==='updater'&&args[1]==='failure'&&args[2].stage==='preparing'));assert.equal(sent[0][0],'dumble-update');
+ let finishCancel,prevented=0;state={status:'preparing',canCancel:true};updater.cancel=()=>new Promise(resolve=>{finishCancel=resolve;});
+ closing({preventDefault:()=>prevented++});closing({preventDefault:()=>prevented++});assert.equal(prevented,2);assert.equal(closeRequests,0);
+ state={status:'cancelled'};finishCancel();await new Promise(resolve=>setImmediate(resolve));assert.equal(closeRequests,1,'Closing waits for cancellation cleanup');
+ state={status:'installing'};closing({preventDefault:()=>prevented++});assert.equal(prevented,2,'Helper handoff must be allowed to quit');
  closed();assert.equal(disposed,1);assert.equal(diagnosticsClosed,1);assert.equal(removed,1);
  console.log('PASS maintenance IPC identity, consent, exact report snapshot, detailed mode, scheduling and cleanup');
 })().catch(error=>{console.error(error);process.exitCode=1;});

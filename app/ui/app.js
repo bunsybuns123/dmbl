@@ -136,7 +136,7 @@ function activity(title, detail, error = false) {
 }
 function renderLaunchState() {
   el('launchStatus').title=el('launchStatus').textContent;
-  el('startSession').disabled=!!launching;
+  el('startSession').disabled=!!launching||el('startSession').dataset.updateLocked==='true';
   el('startSession').dataset.loading=String(!!launching);
   el('startSession').setAttribute('aria-busy',String(!!launching));
   el('startSession').textContent=launching?(launching.phase==='loading'?'Loading…':'Starting…'):'Start';

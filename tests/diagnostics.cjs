@@ -10,6 +10,8 @@ try{
  assert.equal(logs.record('browser','state',{level:'debug',durationMs:10}),false);
  assert.equal(logs.record(secret,'failure',{}),false);
  let report=logs.preview();assert(!report.text.includes(secret));assert(!report.text.includes('private.example'));assert(report.text.includes('main.cjs:12:8'));assert(report.text.includes('ENOENT'));
+ logs.record('updater','failure',{stage:'preparing'});assert(logs.preview().text.includes('"stage":"preparing"'));
+ logs.record('updater','failure',{stage:secret});assert(!logs.preview().text.includes(secret));
  logs.setDetailed(true);assert(logs.record('browser','state',{level:'debug',durationMs:10}));
  report=logs.preview();logs.record('app','stop');
  const zipPath=path.join(directory,'report.zip');logs.exportZip(zipPath,report);
