@@ -24,8 +24,17 @@ const assert=require('node:assert/strict'),path=require('node:path'),fs=require(
    assert.equal(metrics.r,metrics.other);assert.equal(metrics.nav,metrics.session);assert(Math.abs(metrics.left-metrics.panel)<1);
    await page.screenshot({path:path.resolve(__dirname,`../../.release-tools/updates-previews/${width}-${dark?'dark':'light'}.png`)});
   }
+  assert.equal(await page.$eval('#updateBanner',e=>e.hidden),true);await page.click('nav a[href="#session"]');await page.waitForSelector('#updateBanner:not([hidden])');
   await page.click('#updateLater');assert.equal(await page.$eval('#updateBanner',e=>e.hidden),true);assert.equal(await page.$eval('#updatesNav',e=>e.dataset.available),'true');
   await page.click('#fold');assert.equal(await page.$eval('#sidebar',e=>e.dataset.open),'true');await page.click('#updatesNav');assert.equal(await page.$eval('#sidebar',e=>e.dataset.open),'false');
+  await page.goto('about:blank');await page.goto(url);await page.waitForSelector('#updates:not([hidden])');
+  await page.evaluate(()=>pushUpdate({status:'available',currentVersion:'2.7.2',version:'2.7.3'}));
+  await page.click('nav a[href="#session"]');assert.equal(await page.$eval('#updateBanner',e=>e.hidden),true,'Later persists across reload');
+  await page.evaluate(()=>pushUpdate({status:'available',currentVersion:'2.7.2',version:'2.7.4'}));assert.equal(await page.$eval('#updateBanner',e=>e.hidden),false,'New release prompts again');
+  await page.click('#updatesNav');await page.evaluate(()=>pushUpdate({status:'downloading',currentVersion:'2.7.2',version:'2.7.4',percent:42}));
+  assert.equal(await page.$eval('#updateProgress',e=>e.value),42);assert.match(await page.$eval('#updateStatus',e=>e.textContent),/42%/);
+  await page.evaluate(()=>localStorage.setItem('dumble-last-version','2.7.1'));await page.reload();await page.waitForSelector('#updateSuccess:not([hidden])');
+  assert.match(await page.$eval('#updateSuccessText',e=>e.textContent),/2.7.2/);await page.click('#dismissUpdateSuccess');assert.equal(await page.$eval('#updateSuccess',e=>e.hidden),true);
   assert.deepEqual(errors,[]);console.log('PASS Updates routing, fonts, safe notes, prompt, sidebar, alignment, themes and narrow layouts');
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

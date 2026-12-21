@@ -35,7 +35,7 @@ async function captureScreenshot(){
  }
 }
 async function togglePrivateChatGPT() {
- if(privateTogglePending)return;
+ if(privateTogglePending){try{if(privateChatGPT?.status.loading)await privateChatGPT.toggle();}catch(error){record('private','failure',{error});}return;}
  privateTogglePending=true;
  try {
   // F8 capture is asynchronous. A subsequent F9 must not expose the paste
@@ -44,6 +44,7 @@ async function togglePrivateChatGPT() {
   privateChatGPT ||= require('./private-chatgpt.cjs').createPrivateChatGPT({koffiPath:process.env.DUMBLE_KOFFI_PATH});
   await privateChatGPT.toggle();
   record('private','toggle');
+  if(privateChatGPT.status?.readyMs)record('private','ready',{level:'debug',durationMs:privateChatGPT.status.readyMs});
   privateWindowError='';updateLauncherNotice();
  } catch(error) {
   record('private','failure',{error});

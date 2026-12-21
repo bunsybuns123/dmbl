@@ -324,9 +324,11 @@ function switchTab(next) {
   revealRows(el("sitesPanel"));
 }
 
+function rememberLauncherTab(page){try{if(['session','saved','activity','updates','settings'].includes(page))localStorage.setItem('dumble-launcher-tab',page);}catch{}}
 function navigate() {
   const target = location.hash.slice(1);
   const page = ["saved","activity","updates","settings"].includes(target) ? target : "session";
+  rememberLauncherTab(page);
   const changed = visiblePage && visiblePage !== page;
   if (changed) {
     stopTyping();
@@ -440,6 +442,8 @@ document.addEventListener("pointerdown", () => {keyboardNavigation=false;documen
 document.addEventListener("keydown", () => {keyboardNavigation=true;document.documentElement.dataset.keyboard=true;stopTransientMotion();});
 document.addEventListener("visibilitychange", () => {document.documentElement.dataset.background=document.hidden;});
 window.addEventListener("resize", () => updateIndicators(false));
+// Restore only launcher navigation. Never automatically reopen website sessions.
+if(!location.hash)try{const last=localStorage.getItem('dumble-launcher-tab');if(['session','saved','activity','updates','settings'].includes(last))history.replaceState(null,'','#'+last);}catch{}
 preferences(); navigate();
 document.fonts.ready.then(() => updateIndicators(false));
 

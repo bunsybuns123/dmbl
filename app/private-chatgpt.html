@@ -9,9 +9,11 @@ header{height:64px;display:flex;align-items:center;gap:8px;padding:0 18px;border
 button{font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:8px;min-height:38px;padding:8px 12px;cursor:pointer;white-space:nowrap}
 @media(hover:hover) and (pointer:fine){button:hover{background:#213751;border-color:#344d69}}button:active{background:#344d69}button:focus-visible{outline:2px solid #6ed4ce;outline-offset:2px}
 #status{flex:1;min-width:0;font-size:13px;color:#aabed2;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;user-select:text}
+button:disabled{opacity:.5;cursor:default}
 #hide{display:flex;align-items:center;gap:10px;border-color:#344d69;background:#213751}kbd{font:12px 'Source Sans',system-ui,sans-serif;color:#aabed2}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
-</style></head><body><header aria-label="Private workspace controls">
-<span class="brand">Private ChatGPT</span><button type="button" id="home" aria-label="ChatGPT home">Home</button><button type="button" id="reload">Reload</button>
-<span id="status" role="status" aria-live="polite"></span><button type="button" id="hide" aria-label="Hide private window, Ctrl+Shift+F9">Hide <kbd>Ctrl+Shift+F9</kbd></button>
-</header></body></html>
+.loadingSurface{height:calc(100vh - 64px);display:grid;place-content:center;gap:12px;text-align:center;color:#aabed2}.loadingSurface strong{font-weight:600;color:#f3f7ff}.loadingLine{height:2px;overflow:hidden;background:#243953;border-radius:2px;width:180px;margin:auto}.loadingLine::after{content:"";display:block;width:45%;height:100%;background:#6ed4ce;animation:loading 1.4s ease-in-out infinite alternate}body[data-loading=false] .loadingLine{visibility:hidden}@keyframes loading{from{transform:translateX(-20%)}to{transform:translateX(145%)}}@media(prefers-reduced-motion:reduce){.loadingLine::after{animation:none}}
+</style></head><body data-loading="true"><header aria-label="Private workspace controls">
+<span class="brand">Private ChatGPT</span><button type="button" id="home" disabled aria-label="ChatGPT home">Home</button><button type="button" id="reload" disabled>Reload</button>
+<span id="status" role="status" aria-live="polite">Preparing ChatGPT...</span><button type="button" id="hide" aria-label="Hide private window, Ctrl+Shift+F9">Hide <kbd>Ctrl+Shift+F9</kbd></button>
+</header><main class="loadingSurface"><strong>Preparing your private window</strong><p>ChatGPT is loading.</p><div class="loadingLine" aria-hidden="true"></div></main></body></html>

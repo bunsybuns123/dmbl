@@ -1,9 +1,9 @@
 const path=require('node:path');
 function attachMaintenance({app,home,ipcMain,dialog}){
  const diagnostics=require('./diagnostics.cjs').createDiagnostics({directory:path.join(app.getPath('userData'),'diagnostics'),appVersion:app.getVersion(),versions:process.versions});
- let snapshot,consenting=false;
+ let snapshot,consenting=false,lastUpdateStatus;
  const record=(component,event,fields={})=>{try{diagnostics.record(component,event,fields);}catch{}};
- const updater=require('./updater.cjs').createUpdater({currentVersion:app.getVersion(),quit:()=>app.quit(),log:()=>{},onState:state=>{record('updater',({checking:'check',available:'available',downloading:'download',installing:'install',error:'failure',idle:'ready'})[state.status]||'state',{targetVersion:state.version});if(!home.isDestroyed())home.webContents.send('dumble-update',state);}});
+ const updater=require('./updater.cjs').createUpdater({currentVersion:app.getVersion(),quit:()=>app.quit(),log:()=>{},onState:state=>{if(lastUpdateStatus!==state.status){lastUpdateStatus=state.status;record('updater',({checking:'check',available:'available',downloading:'download',installing:'install',error:'failure',idle:'ready'})[state.status]||'state',{targetVersion:state.version});}if(!home.isDestroyed())home.webContents.send('dumble-update',state);}});
  record('app','start');
  app.getGPUInfo?.('basic').then(info=>{const gpu=info.gpuDevice?.[0]||{};diagnostics.updateSystem({gpuVendorId:gpu.vendorId,gpuDeviceId:gpu.deviceId,graphicsDriver:info.auxAttributes?.driverVersion});}).catch(()=>{});
  ipcMain.handle('dumble-maintenance',async(event,action,value)=>{
@@ -17,6 +17,7 @@ function attachMaintenance({app,home,ipcMain,dialog}){
     try{
      const answer=await dialog.showMessageBox(home,{type:'question',title:'Update Dumble',message:'Download the update and restart Dumble?',detail:'Finish your current session first. Local settings and sign-in data will be preserved.',buttons:['Later','Update and restart'],defaultId:0,cancelId:0});
      if(answer.response===1)await updater.install();
+     else return {postponedVersion:updater.state().version};
     }finally{consenting=false;}
     return;
    }

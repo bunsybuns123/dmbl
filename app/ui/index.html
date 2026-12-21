@@ -39,7 +39,8 @@
   <main>
     <span class="brand">Dumble</span>
     <p id="notice" role="status" hidden></p>
-    <aside id="updateBanner" class="updatePrompt" aria-label="Software update" hidden><div class="updatePromptCopy"><strong id="updateOffer" role="status" aria-live="polite"></strong><p>A new version is ready when you are.</p></div><div class="updateActions"><button id="updateLater">Later</button><button id="bannerUpdate" class="primary">Update now</button></div></aside>
+    <aside id="updateSuccess" class="updatePrompt" hidden><p id="updateSuccessText" role="status" aria-live="polite"></p><button id="dismissUpdateSuccess">Dismiss</button></aside>
+    <aside id="updateBanner" class="updatePrompt" aria-label="Software update" hidden><div class="updatePromptCopy"><strong id="updateOffer" role="status" aria-live="polite"></strong><p id="updatePromptDetail">A new version is ready when you are.</p></div><div class="updateActions"><button id="updateLater">Later</button><button id="bannerUpdate" class="primary">Update now</button></div></aside>
     <section id="session" aria-labelledby="sessionTitle">
       <div class="heading"><div><h1 id="sessionTitle">Start a <span id="sessionWord">session</span>.</h1></div></div>
       <form id="launch" class="address">
@@ -75,6 +76,7 @@
     <section id="updates" hidden aria-labelledby="updatesTitle">
       <div class="heading"><h1 id="updatesTitle">Updates</h1></div>
       <div class="settingsList updateSummary"><div class="setting"><div><strong id="currentVersion">Dumble</strong><p id="updateStatus" role="status" aria-live="polite">Checking update status...</p><p>Updates restart Dumble only after your approval.</p></div><div class="settingActions"><button id="checkUpdates">Check for updates</button><button id="installUpdate" class="primary" hidden>Update now</button></div></div></div>
+      <progress id="updateProgress" max="100" value="0" aria-label="Update download progress" hidden></progress>
       <div class="releaseNotes"><h2 id="releaseNotesTitle">Release notes</h2><p id="releaseNotesVersion" class="releaseVersion"></p><div id="releaseNotesText">Release notes will appear after checking for updates.</div></div>
     </section>
     <section id="settings" hidden aria-labelledby="settingsTitle">

@@ -37,7 +37,8 @@
 
   toggle.onclick = () => setOpen(sidebar.dataset.open !== "true");
   el("navigation").addEventListener("click",event => {
-    if (event.target.closest("a")) setOpen(false);
+    const link=event.target.closest('a');
+    if(link){rememberLauncherTab(link.hash.slice(1));setOpen(false);}
   });
   document.addEventListener("pointerdown",event => {
     hideTip();
