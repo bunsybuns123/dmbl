@@ -2,7 +2,7 @@
 
 A Windows screen-sharing companion. Open a website in a separate browser session and keep a persistent ChatGPT workspace available by keyboard.
 
-Dumble 2.8.0 adds a pastel light theme, custom window controls and icon, and unified Activity diagnostics.
+Dumble 2.8.1 includes a pastel light theme, custom window controls and icon, and unified Activity diagnostics.
 
 ## [Download Dumble.exe for Windows x64](https://github.com/bunsybuns123/dmbl/releases/latest/download/Dumble.exe)
 
