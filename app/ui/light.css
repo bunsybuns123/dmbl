@@ -1,0 +1,14 @@
+/* Original layout and typography, recolored for light mode. */
+:root[data-dark=false]{
+  --bg:#fafbfd;--panel:#f8fafc;--field:#f2f4f7;--ink:#21344b;--muted:#56677a;
+  --line:#d5dfe9;--soft-line:#e4eaf0;--hover:#e9eff6;--accent:#6689ae;
+  --accent-soft:#e5edf5;--button:#c3d9ef;--button-hover:#b8d2eb;--btntext:#21344b;
+}
+:root[data-dark=false] .appHeader{background:#edf1f5;border-right-color:transparent;backdrop-filter:none}
+:root[data-dark=false] .appHeader::after{display:none}
+:root[data-dark=false] #fold,:root[data-dark=false] nav a{color:#526d88}
+:root[data-dark=false] nav a[aria-current=page]{background:#e5edf5;color:#36516d}
+:root[data-dark=false] #navIndicator{opacity:0}
+:root[data-dark=false] svg,:root[data-dark=false] nav svg,:root[data-dark=false] #fold svg{stroke-width:1.9}
+:root[data-dark=false] .siteInitial{background:#e5e7e9;color:#646d76;border:0}
+:root[data-dark=false] #ribbon[data-renderer=fallback]{filter:saturate(.6) brightness(1.08)}

@@ -1,0 +1,15 @@
+/* Native-sized hit targets; the empty strip supports OS dragging/double-click. */
+#windowBar{display:flex;flex:none;height:32px;position:relative;z-index:20;background:var(--bg);color:var(--muted);user-select:none}
+.windowDrag{flex:1;display:flex;align-items:center;padding-left:14px;min-width:0;-webkit-app-region:drag;app-region:drag}
+#windowTitle{font-size:12px;font-weight:500;line-height:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+#windowBar button{width:46px;height:32px;min-height:32px;padding:0;border:0;border-radius:0;background:transparent;color:inherit;box-shadow:none;-webkit-app-region:no-drag;app-region:no-drag}
+#windowBar button svg{width:14px;height:14px;stroke-width:1.5}
+#windowBar button:hover{background:var(--hover);color:var(--ink)}
+#windowBar #windowClose:hover{background:var(--error);color:#fff}
+#windowBar button:active{transform:none;background:var(--line)}
+#windowBar button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#windowBar .restoreGlyph{display:none}
+#windowBar[data-maximized=true] .restoreGlyph{display:block}
+#windowBar[data-maximized=true] .maximizeGlyph{display:none}
+:root[data-custom-frame=true] .appHeader{top:32px}
+:root[data-custom-frame=true] .ambientScene{top:32px}
