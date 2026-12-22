@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
     work=Path(tmp)
     app=work/'resources/app'
     app.mkdir(parents=True)
-    for pattern in ['*.cjs','*.html','package*.json','ui/*.js','ui/*.css','ui/*.html','ui/*.webp','ui/fonts/*.woff2','ui/fonts/*LICENSE.txt']:
+    for pattern in ['*.cjs','*.html','package*.json','ui/*.js','ui/*.css','ui/*.html','ui/*.webp','ui/*.ico','ui/*.png','ui/*.svg','ui/fonts/*.woff2','ui/fonts/*LICENSE.txt']:
         for file in (root/'app').glob(pattern):
             dest=app/file.relative_to(root/'app')
             dest.parent.mkdir(parents=True,exist_ok=True)
@@ -57,6 +57,6 @@ with tempfile.TemporaryDirectory(dir=out) as tmp:
     cs=work/'launcher.cs'
     cs.write_text((root/'launcher.cs').read_text().replace('PAYLOAD_SHA256',digest(payload)))
     exe=out/'Dumble.exe'
-    subprocess.run([r'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe','/nologo','/target:winexe','/platform:x64','/optimize+','/reference:System.IO.Compression.dll','/reference:System.Windows.Forms.dll','/out:'+str(exe),'/resource:'+str(payload)+',runtime.zip',str(cs)],check=True)
+    subprocess.run([r'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe','/nologo','/target:winexe','/platform:x64','/optimize+','/win32icon:'+str(root/'app/ui/dumble.ico'),'/reference:System.IO.Compression.dll','/reference:System.Windows.Forms.dll','/out:'+str(exe),'/resource:'+str(payload)+',runtime.zip',str(cs)],check=True)
     (out/'Dumble.exe.sha256').write_text(digest(exe)+'  Dumble.exe\n')
     print(exe,exe.stat().st_size)

@@ -63,7 +63,7 @@ body:has(#session[hidden]) .ambientScene{opacity:.42}
 /* Fixed rail and shared page grid */
 :root{--rail:64px;--gutter:clamp(22px,5vw,68px);--inset:calc(var(--rail) + var(--gutter));--snap:cubic-bezier(.2,.8,.2,1);--hair:color-mix(in srgb,var(--line) 62%,transparent)}
 body{isolation:isolate}
-svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;flex:none}
+svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;flex:none}
 .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 button,nav a{transition:background-color .13s,color .13s,box-shadow .14s,transform var(--press) var(--snap)}
 .appHeader{position:fixed;inset:0 auto 0 0;width:var(--rail);z-index:5;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;padding:18px 0 19px calc((var(--rail) - 44px)/2);background:color-mix(in srgb,var(--field) 89%,transparent);border-right:1px solid var(--hair);backdrop-filter:blur(19px);transition:width 250ms var(--snap),box-shadow .24s}
@@ -72,7 +72,7 @@ button,nav a{transition:background-color .13s,color .13s,box-shadow .14s,transfo
 .appHeader[data-open=true]::after{opacity:.55}
 #fold,nav a{display:flex;align-items:center;width:44px;height:44px;min-height:44px;padding:0 11px;background:transparent;color:var(--muted);border:0;border-radius:11px;text-decoration:none}
 #fold{position:relative;color:var(--accent);padding:0 9px;justify-content:flex-start;width:calc(100% - 10px)}
-#fold svg{width:26px;height:26px;transition:transform 260ms var(--snap)}
+#fold svg{width:26px;height:26px;stroke-width:1.55;transition:transform 260ms var(--snap)}
 #fold .blade{transform-origin:12px 12px;transition:transform .23s var(--snap)}
 #fold[aria-expanded=true] svg{transform:translateX(112px) rotate(360deg)}
 
@@ -80,7 +80,7 @@ button,nav a{transition:background-color .13s,color .13s,box-shadow .14s,transfo
 nav{position:relative;display:flex;flex-direction:column;flex:1;gap:8px;margin-top:clamp(26px,7vh,54px);width:100%;padding-right:9px}
 nav a{position:relative;flex:none;min-width:44px;gap:16px;white-space:nowrap;font-weight:600;width:100%}
 nav a:last-of-type{margin-top:auto}
-nav svg{width:22px;height:22px;stroke-width:1.5;transition:transform .19s var(--snap)}
+nav svg{width:22px;height:22px;stroke-width:1.9;transition:transform .19s var(--snap)}
 nav .hand{transform-origin:center;transition:transform .24s var(--snap)}
 nav span{opacity:0;transform:translateX(-7px);transition:opacity .1s,transform .15s var(--snap);pointer-events:none}
 .appHeader[data-open=true] nav span{opacity:1;transform:none;transition-delay:65ms}
@@ -131,7 +131,7 @@ input::placeholder{color:var(--muted);opacity:.9}
 .iconButton,.rowActions button{background:transparent;border:none;color:var(--muted);width:38px;min-height:38px;padding:0;flex:none}
 #startSession{width:104px;flex:none;min-height:42px;margin-left:5px;border-radius:9px;gap:9px;padding:0 6px}
 #startSession[data-loading=true]{font-size:14px;gap:6px;opacity:1}
-#startSession:not([data-loading=true])::after{content:"";width:16px;height:16px;background:currentColor;clip-path:polygon(0 45%,78% 45%,48% 16%,56% 9%,100% 50%,56% 91%,48% 84%,78% 55%,0 55%);transition:transform .16s var(--snap)}
+#startSession:not([data-loading=true])::after{content:"";width:16px;height:16px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h16m-6-6 6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .16s var(--snap)}
 @media(hover:hover) and (pointer:fine){#startSession:enabled:hover::after{transform:translateX(3px)}.primary:enabled:hover{box-shadow:0 2px 14px color-mix(in srgb,var(--button) 23%,transparent)}}
 .listing{margin-top:clamp(21px,5vh,42px);flex:1;min-height:0;display:flex;flex-direction:column}
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--hair);flex:none}
@@ -144,7 +144,9 @@ button[role=tab]:enabled:hover{color:var(--accent);background:none}
 #listAction[data-manage=true] .clearIcon,#listAction[data-manage=false] .manageIcon{display:none}
 #sitesPanel{min-height:0;overflow:auto;overflow-x:hidden;flex:1;outline-offset:-2px;padding-top:7px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0}
-.siteLink{flex:1;min-width:0;justify-content:flex-start;gap:12px;padding:8px 10px 8px 0;min-height:56px;background:transparent;border:none;text-align:left;white-space:normal;font-weight:400;outline-offset:-2px}
+.siteLink{flex:1;min-width:0;justify-content:flex-start;gap:12px;padding:8px 10px;min-height:56px;background:transparent;border:none;text-align:left;white-space:normal;font-weight:400;outline-offset:-2px}
+.siteLink .siteLabel{text-shadow:none}
+@media(hover:hover) and (pointer:fine){.siteLink:enabled:hover{background:color-mix(in srgb,var(--hover) 90%,transparent)}}
 .siteLink:focus-visible{outline-offset:-2px}
 .siteInitial{display:grid;place-items:center;flex:0 0 34px;height:34px;background:var(--accent-soft);border-radius:9px;color:var(--accent);font-weight:600;border:1px solid color-mix(in srgb,var(--accent) 15%,transparent)}
 .siteInitial img{width:20px;height:20px;object-fit:contain}
@@ -229,6 +231,27 @@ main{transition:filter .16s ease-out}
 .diagnosticToggle input:checked+span{background:var(--ink)}
 .diagnosticToggle input:checked+span::after{transform:translateX(16px);background:var(--panel)}
 .diagnosticToggle input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.diagnosticToggle span{transition:background-color 180ms ease,border-color 180ms ease}
+.diagnosticToggle span::after{transition:transform 200ms cubic-bezier(.22,.8,.25,1),background-color 180ms ease}
+
+/* Customizable native select retains keyboard and screen-reader behavior. */
+#logFilter,#logFilter::picker(select){appearance:base-select}
+#logFilter{align-items:center;gap:12px}
+#logFilter::picker-icon{transition:rotate 150ms ease}
+#logFilter:open::picker-icon{rotate:180deg}
+#logFilter::picker(select){
+  border:1px solid var(--line);border-radius:10px;padding:4px;
+  background:var(--panel);color:var(--ink);box-shadow:0 4px 14px #06142618;
+  margin-top:5px;opacity:0;transform:translateY(-5px);
+  transition:opacity 140ms ease,transform 160ms var(--ease-out),display 160ms allow-discrete,overlay 160ms allow-discrete;
+}
+#logFilter:open::picker(select){opacity:1;transform:translateY(0)}
+@starting-style{#logFilter:open::picker(select){opacity:0;transform:translateY(-5px)}}
+#logFilter option{border-radius:6px;padding:8px 12px;min-height:36px;cursor:pointer}
+#logFilter option:hover,#logFilter option:focus{background:var(--hover)}
+#logFilter option:checked{background:var(--accent-soft);color:var(--ink)}
+#logSearch,#logFilter{outline:none;box-shadow:0 0 0 3px transparent;transition:box-shadow 150ms ease,border-color 150ms ease}
+#logSearch:focus,#logFilter:focus,#logFilter:open{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent);outline:none}
 #diagnosticText{white-space:pre-wrap;overflow:auto;max-height:50vh;overflow-wrap:anywhere;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--ink);font:12px/1.6 Consolas,monospace;user-select:text}
 
 /* Updates share the launcher alignment, controls and navigation motion. */
@@ -267,3 +290,14 @@ main:has(#session[hidden]) .updatePrompt{width:calc(100% - 12px);max-width:808px
 .updateMetrics{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:16px;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
 .updateWorkActions{border-top:1px solid var(--hair)}
 .updateWorkActions>p{flex:1;min-width:160px}
+
+/* Activity tools share the filter row; diagnostics stay available without history. */
+#activityFilters{flex-wrap:wrap;gap:8px}
+#activityFilters .search{flex:1;min-width:130px;max-width:none}
+#activityActions{margin-left:auto;gap:6px}
+#activityActions button{min-height:40px;padding:9px 12px;font-size:14px}
+.activityDiagnostics{flex:none;margin:0 0 18px}
+.activityDiagnostics summary{width:fit-content;cursor:pointer;color:var(--muted);font-weight:600;padding:8px 0}
+.activityDiagnostics summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.activityDiagnostics .settingsList{margin-top:8px}
+@media(max-width:600px){#activityActions{width:100%;margin-left:0;justify-content:flex-end}}

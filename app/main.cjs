@@ -57,6 +57,7 @@ async function togglePrivateChatGPT() {
 app.on('before-quit',()=>{sessions.shutdown();screenshotter?.dispose();panel?.dispose();});
 if(!app.requestSingleInstanceLock()) app.quit();
 else app.whenReady().then(()=>{
+  if(process.platform==='win32')app.setAppUserModelId('Dumble');
   Menu.setApplicationMenu(null);
   privateShortcutAvailable = globalShortcut.register('CommandOrControl+Shift+F9',togglePrivateChatGPT);
   screenshotShortcutAvailable=globalShortcut.register('CommandOrControl+Shift+F8',captureScreenshot);
@@ -65,7 +66,8 @@ else app.whenReady().then(()=>{
   remote.setPermissionCheckHandler(()=>false);
   const {width, height} = screen.getPrimaryDisplay().workAreaSize;
   home = new BrowserWindow({width:Math.min(800, width - 32),height:Math.min(560, height - 64),minWidth:480,minHeight:420,
-    useContentSize:true,backgroundColor:'#0b132b',webPreferences:{...secure,preload:path.join(__dirname,'home-preload.cjs')}});
+    frame:false,icon:path.join(__dirname,'ui/dumble.ico'),useContentSize:true,backgroundColor:'#0b132b',webPreferences:{...secure,preload:path.join(__dirname,'home-preload.cjs')}});
+  require('./window-controls.cjs').attachWindowControls(home,ipcMain);
   maintenance=require('./maintenance.cjs').attachMaintenance({app,home,ipcMain,dialog});
   const browse=async url=>{if(maintenance?.isInstalling?.())return {ok:false,error:'Dumble is preparing an update. Wait for it to finish or cancel from Updates.'};const started=Date.now();const result=await sessions.start(url,phase=>{record('browser','state',{level:'debug'});if(!home.isDestroyed())home.webContents.send('dumble-session-status',phase);});record('browser',result.ok?'ready':'failure',{durationMs:Date.now()-started});return result;};
   ipcMain.handle('dumble-start-session',(event,url)=>{

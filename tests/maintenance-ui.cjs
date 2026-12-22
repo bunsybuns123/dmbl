@@ -15,7 +15,7 @@ const assert=require('node:assert/strict'),path=require('node:path'),{pathToFile
   await page.click('#updateLater');assert.equal(await page.$eval('#updateBanner',el=>el.hidden),true);
   await page.evaluate(()=>testUpdate({status:'available',version:'2.6.6'}));assert.equal(await page.$eval('#updateBanner',el=>el.hidden),true);
   await page.click('#updatesNav');assert.equal(await page.$eval('#installUpdate',el=>el.hidden),false);await page.click('#installUpdate');
-  await page.click('nav a[href="#settings"]');await page.waitForSelector('#settings:not([hidden])');
+  await page.click('nav a[href="#activity"]');await page.waitForSelector('#activity:not([hidden])');await page.click('.activityDiagnostics summary');
   await page.click('#detailedLogs');await page.click('#previewDiagnostics');
   await page.waitForSelector('#diagnosticPreview[open]');assert.equal(await page.$eval('#diagnosticText',el=>el.textContent),'Synthetic diagnostic log\n<not-html>');assert.equal(await page.$('#diagnosticText not-html'),null);
   await page.click('#saveDiagnostics');await page.waitForFunction(()=>document.getElementById('diagnosticSaveStatus').textContent.includes('saved'));

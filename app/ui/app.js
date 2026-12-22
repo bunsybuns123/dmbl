@@ -9,6 +9,7 @@ let savedTab = false;
 let editing = null;
 let launching = null;
 let statusTimer;
+let statusExit;
 let visiblePage;
 let keyboardNavigation = false;
 let headingPlayed = false;
@@ -144,6 +145,7 @@ function renderLaunchState() {
 async function launch(url) {
   if(launching)return;
   clearTimeout(statusTimer);
+  statusExit?.cancel();statusExit=null;
   const site = state.saved.find(item => item.url === url) || state.recent.find(item=>item.url===url && item.favicon) || {name: new URL(url).hostname, url};
   launching={url,name:site.name};
   el('launchStatus').hidden=false;el('launchStatus').dataset.state='loading';
@@ -155,7 +157,13 @@ async function launch(url) {
     state.recent = [site, ...state.recent.filter(item => item.url !== url)];
     activity(site.name, url);
     el('launchStatus').dataset.state='ready';el('launchStatus').textContent=site.name+' is ready.';
-    statusTimer=setTimeout(()=>{if(!launching && el('launchStatus').dataset.state==='ready')el('launchStatus').hidden=true;},3500);
+    statusTimer=setTimeout(()=>{
+      const node=el('launchStatus');
+      if(launching||node.dataset.state!=='ready')return;
+      if(!motionEnabled()){node.hidden=true;return;}
+      statusExit=node.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(4px)'}],{duration:180,easing:'ease-out'});
+      statusExit.onfinish=()=>{node.hidden=true;statusExit=null;};
+    },3500);
   }catch(error){
     el('launchStatus').dataset.state='error';el('launchStatus').textContent=error.message||'Could not start the session. Please try again.';
     activity('Session could not start',url,true);

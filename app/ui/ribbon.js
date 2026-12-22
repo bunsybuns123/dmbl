@@ -66,16 +66,17 @@
       float rim = 1.-abs(dot(n,eye));
       float arc = uv.x*7.2-uv.y*4.4+.42*t;
       float shift = .48 + .32*sin(arc+.85*n.x) + .20*n.y;
-      vec3 teal = mix(vec3(.015,.74,.66),vec3(.025,.57,.53),light);
-      vec3 blue = mix(vec3(.14,.46,1.),vec3(.33,.64,.94),light);
-      vec3 violet = mix(vec3(.65,.39,1.),vec3(.69,.46,.88),light);
+      vec3 teal = mix(vec3(.015,.74,.66),vec3(.60,.83,.80),light);
+      vec3 blue = mix(vec3(.14,.46,1.),vec3(.65,.79,.94),light);
+      vec3 violet = mix(vec3(.65,.39,1.),vec3(.79,.72,.92),light);
       vec3 hue = mix(teal,blue,smoothstep(.22,.74,shift));
       hue = mix(hue,violet,smoothstep(.69,.99,shift));
+      hue = mix(hue,vec3(.94,.76,.83),(.035+light*.285)*smoothstep(.70,1.,.5+.5*sin(arc*.6)));
       float reflection = bell(4.*(n.x+.35*sin(arc*.76)+.23*n.y));
       float silk = .5+.5*cos(31.*uv.y+5.*sin(4.2*uv.x+.35*t)+.3*t);
       float luster = bell(10.*(n.y+.18*sin(arc)-.38));
       float shine = .44*reflection+.52*rim*rim+.16*silk+.29*luster;
-      vec3 pearl = mix(vec3(.70,1.,1.),vec3(1.,.98,.96),light);
+      vec3 pearl = mix(vec3(.70,1.,1.),vec3(.98,.99,1.),light);
       // Integrate subpixel filaments into a smooth sheen instead of aliasing at folds.
       float line = uv.y*112.;
       float footprint = max(fwidth(line),.001);

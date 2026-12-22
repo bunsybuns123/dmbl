@@ -2,9 +2,16 @@
 <html lang="en" data-dark="true">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dumble</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><script defer src="ribbon.js"></script><script defer src="sidebar.js"></script><script defer src="maintenance.js"></script>
+  <title>Dumble</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="light.css"><script defer src="app.js"></script><script defer src="ribbon.js"></script><script defer src="sidebar.js"></script><script defer src="maintenance.js"></script>
+  <link rel="stylesheet" href="window-controls.css"><script defer src="window-controls.js"></script>
 </head>
 <body>
+  <div id="windowBar" hidden aria-label="Window controls">
+    <div class="windowDrag"><span id="windowTitle">Dumble</span></div>
+    <button id="windowMinimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+    <button id="windowMaximize" aria-label="Maximize" title="Maximize"><svg class="maximizeGlyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1"/></svg><svg class="restoreGlyph" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10"/><rect x="3.5" y="6" width="6.5" height="6.5" rx="1"/></svg></button>
+    <button id="windowClose" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
+  </div>
   <div class="ambientScene" aria-hidden="true">
     <canvas id="ribbon"></canvas>
   </div>
@@ -18,19 +25,19 @@
     </button>
     <nav id="navigation" aria-label="Main">
       <a href="#session" data-tip="Session" aria-label="Session">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.2M10 6.5h.2"/></svg><span>Session</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7.5 8.5 3 3a.7.7 0 0 1 0 1l-3 3M13 15.5h4"/></svg><span>Session</span>
       </a>
       <a href="#saved" data-tip="Saved sites" aria-label="Saved sites">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z"/></svg><span>Saved sites</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8a2 2 0 0 1 2 2v14q0 1-.9.5l-4.6-2.8a1 1 0 0 0-1 0L6.9 20q-.9.5-.9-.5v-14a2 2 0 0 1 2-2Z"/></svg><span>Saved sites</span>
       </a>
       <a href="#activity" data-tip="Activity" aria-label="Activity">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v5h5M3.3 10a9 9 0 1 1 1.4 7"/><path class="hand" d="M12 7v5l3 2"/></svg><span>Activity</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="hand" d="M12 7.5V12l3.5 2"/></svg><span>Activity</span>
       </a>
       <a id="updatesNav" href="#updates" data-tip="Updates" aria-label="Updates">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg><span>Updates</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5V15m-4-4 3.3 3.3a1 1 0 0 0 1.4 0L16 11M4.5 16.5v1a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-1"/></svg><span>Updates</span>
       </a>
       <a href="#settings" data-tip="Settings" aria-label="Settings">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2.5h3.4l.55 2.16 1.36.57 1.92-1.14 2.4 2.4-1.14 1.92.57 1.36 2.14.53v3.4l-2.14.53-.57 1.36 1.14 1.92-2.4 2.4-1.92-1.14-1.36.57-.55 2.16h-3.4l-.55-2.16-1.36-.57-1.92 1.14-2.4-2.4 1.14-1.92-.57-1.36-2.14-.53v-3.4l2.14-.53.57-1.36-1.14-1.92 2.4-2.4 1.92 1.14 1.36-.57Z"/><circle cx="12" cy="12" r="3.3"/></svg><span>Settings</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.29 9.27 Q19.42 9.59 19.96 9.8 L20.81 10.14 Q21.36 10.35 21.36 11.27 L21.36 12.73 Q21.36 13.65 20.81 13.86 L19.96 14.2 Q19.42 14.41 19.29 14.73 L19.08 15.22 Q18.95 15.54 19.18 16.08 L19.55 16.91 Q19.78 17.45 19.13 18.1 L18.1 19.13 Q17.45 19.78 16.91 19.55 L16.08 19.18 Q15.54 18.95 15.22 19.08 L14.73 19.29 Q14.41 19.42 14.2 19.96 L13.86 20.81 Q13.65 21.36 12.73 21.36 L11.27 21.36 Q10.35 21.36 10.14 20.81 L9.8 19.96 Q9.59 19.42 9.27 19.29 L8.78 19.08 Q8.46 18.95 7.92 19.18 L7.09 19.55 Q6.55 19.78 5.9 19.13 L4.87 18.1 Q4.22 17.45 4.45 16.91 L4.82 16.08 Q5.05 15.54 4.92 15.22 L4.71 14.73 Q4.58 14.41 4.04 14.2 L3.19 13.86 Q2.64 13.65 2.64 12.73 L2.64 11.27 Q2.64 10.35 3.19 10.14 L4.04 9.8 Q4.58 9.59 4.71 9.27 L4.92 8.78 Q5.05 8.46 4.82 7.92 L4.45 7.09 Q4.22 6.55 4.87 5.9 L5.9 4.87 Q6.55 4.22 7.09 4.45 L7.92 4.82 Q8.46 5.05 8.78 4.92 L9.27 4.71 Q9.59 4.58 9.8 4.04 L10.14 3.19 Q10.35 2.64 11.27 2.64 L12.73 2.64 Q13.65 2.64 13.86 3.19 L14.2 4.04 Q14.41 4.58 14.73 4.71 L15.22 4.92 Q15.54 5.05 16.08 4.82 L16.91 4.45 Q17.45 4.22 18.1 4.87 L19.13 5.9 Q19.78 6.55 19.55 7.09 L19.18 7.92 Q18.95 8.46 19.08 8.78Z"/><circle cx="12" cy="12" r="3.3"/></svg><span>Settings</span>
       </a>
       <i id="navIndicator" aria-hidden="true"></i>
     </nav>
@@ -46,17 +53,17 @@
       <form id="launch" class="address">
         <label class="srOnly" for="url">Website address</label>
         <div class="field">
-          <svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          <svg class="globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5"/><path d="M3.5 12h17"/></svg>
           <input id="url" spellcheck="false" required autocomplete="url" inputmode="url" placeholder="Enter a website address">
-          <button type="button" id="paste" class="iconButton" aria-label="Paste address" data-tip="Paste address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 12h6M9 16h4"/></svg></button>
-          <button type="button" id="bookmark" class="iconButton" aria-label="Save website" data-tip="Save website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z"/></svg></button>
+          <button type="button" id="paste" class="iconButton" aria-label="Paste address" data-tip="Paste address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5H8a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-9a3 3 0 0 0-3-3h-.5"/><rect x="8.5" y="3.5" width="7" height="4" rx="1.5"/></svg></button>
+          <button type="button" id="bookmark" class="iconButton" aria-label="Save website" data-tip="Save website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8a2 2 0 0 1 2 2v14q0 1-.9.5l-4.6-2.8a1 1 0 0 0-1 0L6.9 20q-.9.5-.9-.5v-14a2 2 0 0 1 2-2Z"/></svg></button>
           <button id="startSession" class="primary">Start</button>
         </div>
       </form>
       <div class="listing">
         <div class="toolbar">
           <div role="tablist" aria-label="Sites"><button role="tab" id="recentTab" aria-controls="sitesPanel">Recent</button><button role="tab" id="savedTab" aria-controls="sitesPanel">Saved sites</button><i id="indicator" aria-hidden="true"></i></div>
-          <button id="listAction" class="iconButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="clearIcon" d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/><path class="manageIcon" d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h9m5 0h2M11 4v4m-4 2v4m6 2v4"/></svg></button>
+          <button id="listAction" class="iconButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="clearIcon" d="M4.5 7h15M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2M6.5 7v11a2.5 2.5 0 0 0 2.5 2.5h6a2.5 2.5 0 0 0 2.5-2.5V7M10 11v5.5m4-5.5v5.5"/><path class="manageIcon" d="M4 6h7m5 0h4M4 12h3m5 0h8M4 18h9m5 0h2M11 4v4m-4 2v4m6 2v4"/></svg></button>
         </div>
         <div id="sitesPanel" role="tabpanel" tabindex="0"></div>
       </div>
@@ -69,8 +76,12 @@
       <div class="rows" id="savedRows"></div>
     </section>
     <section id="activity" hidden aria-labelledby="activityTitle">
-      <div class="heading"><div><h1 id="activityTitle">Activity</h1></div><div id="activityActions" class="actions" hidden><button id="copy">Copy</button><button id="export">Export</button><button id="clearActivity" class="textButton">Clear</button></div></div>
-      <div class="filters" id="activityFilters" hidden><input class="search" id="logSearch" aria-label="Search activity" placeholder="Search activity"><select id="logFilter" aria-label="Filter activity"><option>All</option><option>Errors</option></select></div>
+      <div class="heading"><div><h1 id="activityTitle">Activity</h1></div></div>
+      <div class="filters" id="activityFilters" hidden><input class="search" id="logSearch" aria-label="Search activity" placeholder="Search activity"><select id="logFilter" aria-label="Filter activity"><option>All</option><option>Errors</option></select><div id="activityActions" class="actions" hidden><button id="copy">Copy</button><button id="export">Export</button><button id="clearActivity">Clear</button></div></div>
+      <details class="activityDiagnostics"><summary>Detailed logs</summary><div class="settingsList">
+        <div class="setting"><div><strong>Diagnostic report</strong><p>Preview technical logs before saving a ZIP.</p><p>No websites, conversations, screenshots or credentials.</p><p>Seven days of logs, up to 20 MB.</p><p id="diagnosticsStatus" role="status"></p></div><button id="previewDiagnostics">View logs</button></div>
+        <div class="setting"><div><strong id="detailedLabel">Detailed diagnostics</strong><p>Additional technical events until restart.</p></div><label class="diagnosticToggle"><input id="detailedLogs" type="checkbox" role="switch" aria-labelledby="detailedLabel"><span aria-hidden="true"></span></label></div>
+      </div></details>
       <p id="copyStatus" class="statusText" role="status" aria-live="polite"></p><div class="rows" id="logRows"></div>
     </section>
     <section id="updates" hidden aria-labelledby="updatesTitle">
@@ -87,10 +98,6 @@
     </section>
     <section id="settings" hidden aria-labelledby="settingsTitle">
       <div class="heading"><h1 id="settingsTitle">Settings</h1></div>
-      <div class="settingsGroup"><h2>Diagnostics</h2><div class="settingsList">
-        <div class="setting"><div><strong>Diagnostic report</strong><p>Preview technical logs before saving a ZIP.</p><p>No websites, conversations, screenshots or credentials.</p><p>Seven days of logs, up to 20 MB.</p><p id="diagnosticsStatus" role="status"></p></div><button id="previewDiagnostics">View logs</button></div>
-        <div class="setting"><div><strong id="detailedLabel">Detailed diagnostics</strong><p>Additional technical events until restart.</p></div><label class="diagnosticToggle"><input id="detailedLogs" type="checkbox" role="switch" aria-labelledby="detailedLabel"><span aria-hidden="true"></span></label></div>
-      </div></div>
       <div class="settingsGroup"><h2>Appearance</h2><div class="settingsList">
         <div class="setting"><div><strong id="themeLabel">Theme</strong><p>Choose your color palette.</p></div><div class="segments" role="radiogroup" aria-labelledby="themeLabel" id="theme"><label><input type="radio" name="theme" value="Light"><span>Light</span></label><label><input type="radio" name="theme" value="Dark"><span>Dark</span></label><label><input type="radio" name="theme" value="System"><span>System</span></label><i aria-hidden="true"></i></div></div>
         <div class="setting"><div><strong id="motionLabel">Motion</strong><p>Control animation and movement.</p></div><div class="segments" role="radiogroup" aria-labelledby="motionLabel" id="motion"><label><input type="radio" name="motion" value="Full"><span>Full</span></label><label><input type="radio" name="motion" value="Reduced"><span>Reduced</span></label><label><input type="radio" name="motion" value="Follow system"><span>System</span></label><i aria-hidden="true"></i></div></div>
@@ -114,7 +121,7 @@
     <h2 id="confirmationTitle"></h2><p id="confirmationDetail"></p>
     <div class="dialog-actions"><button id="confirmationCancel" value="cancel" autofocus>Cancel</button><button id="confirmationAccept" value="confirm" class="danger">Confirm</button></div>
   </form></dialog>
-  <template id="EditIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-1 12-12-4-4L5 15Z M14 6l4 4"/></svg></template>
-  <template id="RemoveIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></template>
+  <template id="EditIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5 4 4M5.5 14.5 16 4a1.5 1.5 0 0 1 2.1 0L20 5.9a1.5 1.5 0 0 1 0 2.1L9.5 18.5a2 2 0 0 1-1 .55l-3 .65a.7.7 0 0 1-.85-.85l.65-3a2 2 0 0 1 .55-1Z"/></svg></template>
+  <template id="RemoveIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2M6.5 7v11a2.5 2.5 0 0 0 2.5 2.5h6a2.5 2.5 0 0 0 2.5-2.5V7M10 11v5.5m4-5.5v5.5"/></svg></template>
 </body>
 </html>

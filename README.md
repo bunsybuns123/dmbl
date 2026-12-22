@@ -2,7 +2,7 @@
 
 A Windows screen-sharing companion. Open a website in a separate browser session and keep a persistent ChatGPT workspace available by keyboard.
 
-Dumble 2.7.4 adds an integrated update progress view with cancellation and recovery controls.
+Dumble 2.8.0 adds a pastel light theme, custom window controls and icon, and unified Activity diagnostics.
 
 ## [Download Dumble.exe for Windows x64](https://github.com/bunsybuns123/dmbl/releases/latest/download/Dumble.exe)
 
@@ -34,7 +34,7 @@ The current distribution targets Windows 11 x64. Windows on ARM, different graph
 
 Dumble checks GitHub stable releases at startup and daily while running. An available update appears in the launcher and the Updates tab. The sidebar icon gains a green hue until the update is installed. Updates shows the current version and relevant release notes. Choose Later to keep working, or approve downloading and restarting. The updater verifies signed release metadata and the executable hash, keeps the previous executable during replacement and restores it if startup confirmation fails. Settings and sign-in data remain in the existing user-data directory.
 
-Settings includes diagnostic logs, an optional detailed mode that resets at restart, and a report preview with Save ZIP. Technical logs expire after seven days and are capped at 20 MB. Reports omit website addresses, conversation content, credentials, screenshots and user/machine names. Reports are saved locally and never sent automatically.
+Activity > Detailed logs includes diagnostic logs, an optional detailed mode that resets at restart, and a report preview with Save ZIP. Technical logs expire after seven days and are capped at 20 MB. Reports omit website addresses, conversation content, credentials, screenshots and user/machine names. Reports are saved locally and never sent automatically.
 
 Existing 2.6.x installations need one manual upgrade to obtain the updater. Future stable releases must include both Dumble.exe and signed update.json. Run `node tools/sign-release.cjs dist/Dumble.exe VERSION dist/update.json` after building. The signing private key stays outside the repository in the publishing account's Local AppData/DumbleSigning directory and must be backed up securely. The embedded public key verifies metadata using Node's standard Ed25519 implementation. See [Node crypto documentation](https://nodejs.org/api/crypto.html).
 

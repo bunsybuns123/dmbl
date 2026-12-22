@@ -1,4 +1,11 @@
 const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('dumbleWindow',{
+ state:()=>ipcRenderer.invoke('dumble-window','state'),
+ minimize:()=>ipcRenderer.invoke('dumble-window','minimize'),
+ maximize:()=>ipcRenderer.invoke('dumble-window','maximize'),
+ close:()=>ipcRenderer.invoke('dumble-window','close'),
+ onState:callback=>{const listener=(_event,state)=>callback(state);ipcRenderer.on('dumble-window-state',listener);return ()=>ipcRenderer.removeListener('dumble-window-state',listener);}
+});
 contextBridge.exposeInMainWorld('dumbleMaintenance',{
  status:()=>ipcRenderer.invoke('dumble-maintenance','status'),
  check:()=>ipcRenderer.invoke('dumble-maintenance','check'),
